@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#15251f"><meta name="apple-mobile-web-app-title" content="女巫神諭">
 <title>女巫神諭</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
@@ -20,6 +23,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;text-wrap:bal
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+radial-gradient(1.5px 1.5px at 40px 60px,#ece3cfb0,transparent),radial-gradient(1px 1px at 150px 190px,#ece3cf90,transparent),radial-gradient(1px 1px at 260px 90px,#cda75fb0,transparent),radial-gradient(1.5px 1.5px at 330px 270px,#ece3cf80,transparent),radial-gradient(1px 1px at 90px 310px,#cda75f90,transparent),radial-gradient(1px 1px at 210px 350px,#ece3cf70,transparent);background-size:380px 380px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:36px}
 .brand{font:700 21px var(--serif);color:var(--cream);white-space:nowrap}
@@ -35,7 +40,11 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 
 /* 提問 */
-#ask{max-width:860px;margin:0 auto}
+#ask{max-width:980px;margin:0 auto}
+.hero{display:grid;grid-template-columns:1fr 360px;gap:48px;align-items:center}
+.trio{position:relative;height:290px}
+.trio .card{position:absolute;width:158px;left:50%;top:18px;margin-left:-79px;transform-origin:50% 130%}
+.trio .card:nth-child(1){transform:rotate(-19deg)}.trio .card:nth-child(2){transform:rotate(19deg)}.trio .card:nth-child(3){top:4px}
 #ask h1{font-size:clamp(27px,4.500vw,38px);margin-bottom:18px}
 .q{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:15px 18px;font:400 19px/1.6 var(--serif);resize:vertical;display:block}
 .q::placeholder{color:#84927f}
@@ -46,6 +55,8 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .tile[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--raise)}
 .tile strong{display:block;font:700 20px/1.4 var(--serif)}
 .tile ol{margin:8px 0 0;padding-left:1.4em;color:var(--dim);font-size:15px;line-height:1.7}
+.mpos{display:none;color:var(--cream)}
+.tile small{display:none;color:var(--dim);font-size:15px}
 .lore{color:var(--dim);font-size:15px;margin:14px 0 0;max-width:44em}
 #ask .row{margin-top:28px}
 
@@ -55,13 +66,17 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .card.down .in{transform:rotateY(180deg)}
 .face,.back{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 5px 14px #0007}
 .back{transform:rotateY(180deg)}
-.face{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:7cqw 7cqw 5cqw}
-.face::before{content:"";position:absolute;inset:3.500cqw;border:1px solid #1d2b2566;border-radius:46cqw 46cqw 3px 3px;pointer-events:none}
-.face svg{width:72cqw;margin-top:12cqw;flex:none}
+.face{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:8cqw 6cqw 6cqw}
+.face::before{content:"";position:absolute;inset:3cqw;border:1px solid #a8843f;border-radius:3px;pointer-events:none}
+.face .spr{position:absolute;inset:0;width:100%;height:100%;fill:#a8843f;pointer-events:none}
+.arch{display:flex;align-items:center;justify-content:center;flex:none;border:1px solid color-mix(in srgb,var(--c) 45%,var(--ink));background:radial-gradient(circle at 50% 52%,#fbf6ea 0 22%,color-mix(in srgb,var(--c) 34%,var(--paper)) 78%)}
+.face .arch{width:80cqw;height:92cqw;border-radius:40cqw 40cqw 2cqw 2cqw;padding-top:4cqw}
+.arch svg{width:78%}
 .face .nm{margin:auto 0;text-align:center;text-wrap:balance;width:100%}
-.face b{display:block;font:700 max(10.500px,11.500cqw)/1.2 var(--serif)}
-.face em{display:block;font:400 max(9px,8.500cqw)/1.15 var(--serif);color:var(--ink2);margin-top:1.500cqw}
-@container (max-width:84px){.face svg{width:56cqw;margin-top:7cqw}}
+.face b{display:block;font:700 max(10.500px,10.800cqw)/1.2 var(--serif)}
+.face em{display:block;font:400 max(9px,8.500cqw)/1.15 var(--serif);color:var(--ink2);margin-top:1cqw}
+@container (max-width:84px){.face .arch{width:58cqw;height:59cqw;border-radius:29cqw 29cqw 2cqw 2cqw}}
+@container (max-width:59px){.face .nm{display:none}.face .arch{width:82cqw;height:134cqw;border-radius:41cqw 41cqw 2cqw 2cqw}.arch svg{width:88%}}
 .back svg,.bk svg{display:block;width:100%;height:100%}
 .art{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .art .a{fill:color-mix(in srgb,var(--c) 62%,var(--paper))}.art .k{fill:var(--ink)}.art .e{fill:color-mix(in srgb,var(--c) 45%,#fff);stroke:none}
@@ -75,7 +90,7 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .slot .hole{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border:1px dashed #a9b5a699;border-radius:6px;background:#0e1a16d9;font:600 6cqw var(--serif);color:var(--dim)}
 .slot .hole:hover{border-color:var(--gold);color:var(--gold)}
 .slot.next .hole{border:2px solid var(--gold);color:var(--gold)}
-.slot.on .face,.slot.on .back{box-shadow:0 0 0 3px var(--gold),0 5px 14px #0007}
+[data-i].on .face,[data-i].on .back{box-shadow:0 0 0 3px var(--gold),0 5px 14px #0007}
 .slot button{display:block;width:100%}
 .lab{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:29cqw;text-align:center;font-size:clamp(12.500px,3.200cqw,15px);line-height:1.35;padding-top:1.4cqw;color:var(--cream)}
 .lab i{font-style:normal;color:var(--gold)}
@@ -95,9 +110,14 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .bk:hover span,.bk:focus-visible span{transform:rotate(var(--r)) translateY(calc(var(--ty) - 14px))}
 .bk:focus-visible{outline:0}.bk:focus-visible span{box-shadow:0 0 0 3px var(--gold)}
 .bk.gone{visibility:hidden}
+.deal .bk{animation:deal .5s backwards cubic-bezier(.2,.7,.2,1);animation-delay:calc(var(--n)*14ms)}
+@keyframes deal{from{opacity:0;transform:translateY(40px)}}
+@media(prefers-reduced-motion:reduce){.deal .bk{animation:none}}
 .fans{padding:8px 11% 0 0}
 .fans+.row{margin-top:84px}
 .sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:30px 34px 32px}
+.plate{float:right;width:168px;height:206px;border-radius:84px 84px 4px 4px;margin:0 0 12px 24px;padding-top:10px}
+.sheet .spell{clear:both}
 .sheet .pos{font-weight:600;color:var(--ink2);font-size:15px}
 .sheet h2{font-size:clamp(25px,3vw,32px);margin:2px 0 0}
 .en{font-family:var(--serif);color:var(--ink2)}
@@ -116,10 +136,13 @@ nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
 .read h3{font-size:17px;color:var(--gold)}.read strong{font:700 18px/1.6 var(--serif)}
 label.f{display:block;font-weight:600;margin-bottom:8px}
 
+.col{min-width:0}.strip{display:none}.strip button{display:block;width:100%}
+
 /* 圖鑑 / 紀錄 */
 .top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:26px}
 .top h1{font-size:32px}
 .s{background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:10px 14px;width:min(100%,320px)}
+.hm{flex-wrap:nowrap;flex-direction:row-reverse}.hm .btn{flex:none}.hm .s{min-width:0;height:46px;width:290px}
 .s::placeholder{color:#84927f}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:20px}
 .grid button{transition:transform .18s;border-radius:6px}.grid button:hover{transform:translateY(-5px)}
@@ -139,8 +162,12 @@ dialog::backdrop{background:#08100dd9}
 #toast button{font-weight:700;text-decoration:underline;white-space:nowrap}
 @media(max-width:820px){
 .wrap{padding:0 16px 56px}header{margin-bottom:24px;padding:10px 0}.brand{font-size:18px}nav button{padding:10px 9px;font-size:15px}
-.tiles{grid-template-columns:1fr}.tile{grid-template-columns:92px 1fr;padding:16px;gap:18px}.mini .slot span{font-size:10px}
-.desk{grid-template-columns:minmax(0,1fr);gap:32px}.drawing .panel{order:-1}
+.tiles{gap:10px}.tile{grid-template-columns:1fr;padding:14px 10px;gap:10px;text-align:center;align-content:space-between;justify-items:center}.tile .board{width:84px}.tile strong{font-size:17px}.tile ol{display:none}.mpos{display:inline}.tile small{display:block}.mini .slot span{font-size:10px}
+.desk{grid-template-columns:minmax(0,1fr);gap:32px}.drawing .col{order:-1}
+.strip{display:grid;grid-template-columns:repeat(var(--k),minmax(0,54px));justify-content:center;gap:7px;position:sticky;top:0;z-index:3;padding:10px 6px 14px;background:var(--table)}
+.hero{grid-template-columns:1fr;gap:18px}.trio{order:-1;height:176px}.trio .card{width:96px;margin-left:-48px;top:12px}
+.plate{width:104px;height:128px;margin:0 0 10px 14px}
+.hm{width:100%}.hm .s{flex:1}.hm .btn{padding:9px 16px}
 .board{max-width:440px;margin:0 auto}
 .sheet{padding:22px 20px 24px}.read{grid-template-columns:1fr;gap:2px}
 .dx{grid-template-columns:1fr;gap:18px}.dx .card{width:150px;margin:0 auto}
@@ -151,8 +178,8 @@ dialog::backdrop{background:#08100dd9}
 </head>
 <body>
 <div class="wrap">
-<header><button class="brand" data-go="play">女巫神諭</button>
-<nav aria-label="主選單"><button data-go="play">占卜</button><button data-go="book">牌卡圖鑑</button><button data-go="log">占卜紀錄</button></nav></header>
+<header><button class="brand" data-go="book">女巫神諭</button>
+<nav aria-label="主選單"><button data-go="book">牌義</button><button data-go="play">占卜</button><button data-go="log">占卜紀錄</button></nav></header>
 <main id="app"></main>
 </div>
 <dialog id="dlg"></dialog>
@@ -209,6 +236,12 @@ const ART={
 };
 
 const SPREADS={
+one:{name:"只抽一張",w:46,h:77,sub:"一個問題，一張牌，直接看答案。",lore:"",
+ pos:[["","此刻的指引","Your Card",27,4]],
+ sil:'<circle cx="50" cy="38" r="37"/><path d="M50 -5v4M50 77v4M7 38h4M89 38h4M20 8l3 3M80 8l-3 3M20 68l3-3M80 68l-3-3"/>'},
+flow:{name:"時間之流牌陣",w:27,h:68,sub:"由左至右是過去、現在、未來，看事情怎麼走到這裡，又會往哪裡去。",lore:"",
+ pos:[["左","過去","The Past",4,14],["中","現在","The Present",36.5,5],["右","未來","The Future",69,14]],
+ sil:'<path d="M-2 30C14 18 24 40 40 28S70 12 102 26V48C76 36 62 54 44 48S14 40 -2 52Z"/><path d="M-2 37C14 25 24 47 40 35S70 19 102 33M-2 45C14 33 26 52 42 42S72 28 102 41"/>'},
 hat:{name:"女巫帽牌陣",w:23,h:150,
  sub:"三角形象徵靈性與塵世的交融。",lore:"",
  pos:[["頂端","目前的狀況","Current Situation",38.5,7],["中左","事情的起因","How It Came to Be",20,54],["中右","道路上的阻礙","Obstacles in Your Path",57,54],["底左","正面的影響","Positive Influences",5,107],["底中","建議","Advice",38.5,107],["底右","最終結果","Resolution",72,107]],
@@ -223,15 +256,17 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
 let storageOk=true;
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(storageOk){storageOk=false;toast("這個瀏覽器不允許存檔，關掉頁面後紀錄會消失")}}};
-const K={now:"oracle_now_v3",log:"witchs_oracle_botanical_history_v2",note:"oracle_card_notes_v3"};
-const fresh=()=>({step:"ask",mode:"hat",question:"",notes:"",slots:Array(6).fill(""),open:Array(6).fill(false),deck:[],sel:-1,id:""});
-let S=Object.assign(fresh(),load(K.now,{})),log=load(K.log,[]),cardNotes=load(K.note,{}),view="play";
-if(!SPREADS[S.mode]||S.slots.length!==6||S.slots.some(x=>x&&!byId[x]))S=fresh();
+const K={now:"oracle_now_v3",log:"witchs_oracle_botanical_history_v2",note:"oracle_card_notes_v3",bk:"oracle_last_backup"};
+const blank=(m,v)=>Array(SPREADS[m].pos.length).fill(v),modeOf=x=>Object.hasOwn(SPREADS,x)?x:"hat",CN=["","一","二","三","四","五","六"];
+const fresh=(m="one")=>({step:"ask",mode:m,question:"",notes:"",slots:blank(m,""),open:blank(m,false),deck:[],sel:-1,id:""});
+let S=Object.assign(fresh(),load(K.now,{})),log=load(K.log,[]),cardNotes=load(K.note,{}),view="book";
+if(!Object.hasOwn(SPREADS,S.mode)||S.slots.length!==SPREADS[S.mode].pos.length||S.open.length!==S.slots.length||S.slots.some(x=>x&&!byId[x]))S=fresh();
 log=Array.isArray(log)?log.map((x,i)=>({...x,id:x.id||"old"+i+"_"+x.date})):[];
 const keep=()=>save(K.now,S);
 const short=c=>c.name_zh.split("／")[0];
 const art=id=>`<svg class="art" viewBox="-2 -2 104 104" aria-hidden="true">${ART[id][1]}</svg>`;
-const face=c=>`<span class="face" style="--c:${ART[c.id][0]}">${art(c.id)}<span class="nm"><b>${esc(short(c))}</b><em lang="en">${esc(c.name_en)}</em></span></span>`;
+const SPR=`<svg class="spr" viewBox="0 0 100 150" aria-hidden="true"><path d="M7 21C7 13 13 7 21 7 21 15 15 21 7 21ZM93 21C93 13 87 7 79 7 79 15 85 21 93 21ZM7 34c4-1 6-4 6-9-4 1-6 4-6 9ZM93 34c-4-1-6-4-6-9 4 1 6 4 6 9Z"/></svg>`;
+const face=c=>`<span class="face" style="--c:${ART[c.id][0]}">${SPR}<span class="arch">${art(c.id)}</span><span class="nm"><b>${esc(short(c))}</b><em lang="en">${esc(c.name_en)}</em></span></span>`;
 const BACK=`<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="150" fill="#27443a"/><g fill="none" stroke="#cda75f" stroke-width="1.300"><rect x="6" y="6" width="88" height="138" rx="3"/><circle cx="50" cy="75" r="23"/><path d="M50 52V14M50 98V136M50 40c-14 0-20-8-20-18 13 0 20 7 20 18ZM50 40c14 0 20-8 20-18-13 0-20 7-20 18ZM50 110c-14 0-20 8-20 18 13 0 20-7 20-18ZM50 110c14 0 20 8 20 18-13 0-20-7-20-18ZM27 75H12M73 75H88"/></g><path fill="#cda75f" d="M57 58a18 18 0 1 0 0 34 20 20 0 0 1 0-34Z"/></svg>`;
 const cardEl=(c,down)=>`<span class="card${down?" down":""}"><span class="in">${face(c)}<span class="back">${BACK}</span></span></span>`;
 const still=c=>`<span class="card"><span class="in">${face(c)}</span></span>`;
@@ -246,52 +281,53 @@ function board(mode,mini){const p=SPREADS[mode],n=nextEmpty();
   const st=`--w:${p.w}cqw;--x:${q[3]}cqw;--y:${q[4]}cqw`;
   if(mini)return `<span class="slot" style="${st}"><span>${i+1}</span></span>`;
   const c=byId[S.slots[i]];
-  return `<div class="slot${!c&&i===n?" next":""}${c&&i===S.sel?" on":""}" data-i="${i}" style="${st}"><button data-slot="${i}" aria-label="第 ${i+1} 張 ${q[1]}：${c?(S.open[i]?esc(c.name_zh):"蓋著，點一下翻開"):"空位，點一下自己選牌"}">${c?cardEl(c,!S.open[i]):`<span class="hole">${i+1}</span>`}</button><div class="lab${q[5]?" r":""}"><i>${i+1}</i> ${q[1]}</div></div>`}).join("")}</div>`}
+  return `<div class="slot${!c&&i===n?" next":""}${c&&i===S.sel?" on":""}" data-i="${i}" style="${st}"><button data-slot="${i}" aria-label="第 ${i+1} 張 ${q[1]}：${c?(S.open[i]?esc(c.name_zh):"蓋著，點一下翻開"):"空位，點一下自己選牌"}">${c?cardEl(c,!S.open[i]):`<span class="hole">${i+1}</span>`}</button><div class="lab${q[5]?" r":""}">${p.pos.length>1?`<i>${i+1}</i> `:""}${q[1]}</div></div>`}).join("")}</div>`}
 
 function render(){
  document.querySelectorAll("nav button").forEach(b=>b.dataset.go===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  if(view==="book")return book();if(view==="log")return logs();
  if(S.step==="ask")return ask();desk()}
 
-function ask(){app.innerHTML=`<section id="ask"><h1><label for="q">你想問什麼？</label></h1>
-<textarea id="q" class="q" rows="2" placeholder="例如：這段忽冷忽熱的曖昧，月底會有什麼結果？">${esc(S.question)}</textarea>
-<h2>選一個牌陣</h2><div class="tiles">${Object.entries(SPREADS).map(([k,p])=>`<button class="tile" data-mode="${k}" aria-pressed="${k===S.mode}">${board(k,1)}<span><strong>${p.name}</strong><ol>${p.pos.map(q=>`<li>${q[1]}</li>`).join("")}</ol></span></button>`).join("")}</div>
+const trio=()=>{const n=Math.floor(Date.now()/864e5)*3;return [0,1,2].map(i=>still(CARDS[(n+i*16)%45])).join("")};
+function ask(){app.innerHTML=`<section id="ask"><div class="hero"><div><h1><label for="q">你想問什麼？</label></h1>
+<textarea id="q" class="q" rows="2" placeholder="例如：這段忽冷忽熱的曖昧，月底會有什麼結果？">${esc(S.question)}</textarea></div><div class="trio" aria-hidden="true">${trio()}</div></div>
+<h2>選一個牌陣</h2><div class="tiles">${Object.entries(SPREADS).map(([k,p])=>`<button class="tile" data-mode="${k}" aria-pressed="${k===S.mode}">${board(k,1)}<span><strong>${p.name}</strong><ol>${p.pos.map(q=>`<li>${q[1]}</li>`).join("")}</ol><small>${p.pos.length} 張</small></span></button>`).join("")}</div>
 <p class="lore" id="lore"></p>
 <div class="row"><button class="btn main" data-act="start">洗牌，開始抽牌</button><button class="link" data-act="manual">我手上有實體牌，自己填入</button></div></section>`;lore()}
-function lore(){const p=SPREADS[S.mode];$("#lore").innerHTML=esc(p.sub)+(p.lore?"<br>"+esc(p.lore):"")}
+function lore(){const p=SPREADS[S.mode];$("#lore").innerHTML=(p.pos.length>1?`<span class="mpos">${p.pos.map((q,i)=>`${i+1} ${q[1]}`).join("、")}<br></span>`:"")+esc(p.sub)+(p.lore?"<br>"+esc(p.lore):"")}
 
 function desk(){const drawing=!full();
  app.innerHTML=`<section>${S.question?`<h1 class="desk-q">${esc(S.question)}</h1>`:`<h1 class="desk-q">${SPREADS[S.mode].name}</h1>`}
-<div class="desk${drawing?" drawing":""}"><div id="bd">${board(S.mode)}</div><div class="panel" id="panel" aria-live="polite"></div></div><div id="all"></div></section>`;
+<div class="desk${drawing?" drawing":""}"><div id="bd">${board(S.mode)}</div><div class="col" id="col">${drawing||S.slots.length<2?"":`<div class="strip" id="strip" style="--k:${S.slots.length}">${S.slots.map((x,i)=>`<div data-i="${i}" class="${i===S.sel?"on":""}"><button data-slot="${i}" aria-label="第 ${i+1} 張 ${title(i)}">${cardEl(byId[x],!S.open[i])}</button></div>`).join("")}</div>`}<div class="panel" id="panel" aria-live="polite"></div></div></div><div id="all"></div></section>`;
  panel();all()}
 function panel(){const el=$("#panel"),n=nextEmpty();
  if(n>=0){
   if(S.step==="manual"){el.innerHTML=`<h2>第 ${n+1} 張：${title(n)}</h2><p class="sub">選出你抽到的那張實體牌。也可以直接點牌陣上的空位。</p><div class="row"><button class="btn main" data-pick="${n}">選牌</button><button class="link" data-act="todraw">改用線上抽牌</button><button class="link" data-act="restart">重新開始</button></div>`;return}
-  const rows=[0,1,2].map(r=>`<div class="fan">${S.deck.slice(r*15,r*15+15).map((id,j)=>{const k=j-7;return `<button class="bk${S.slots.includes(id)?" gone":""}" data-draw="${r*15+j}" aria-label="蓋著的牌 ${r*15+j+1}" style="--r:${k*1.1}deg;--ty:${(k*k*.45).toFixed(1)}px"><span>${BACK}</span></button>`}).join("")}</div>`).join("");
-  el.innerHTML=`<h2>第 ${n+1} 張：${title(n)}</h2><p class="sub">想著你的問題，憑直覺點一張。</p><div class="fans">${rows}</div><div class="row"><button class="btn side" data-act="auto">幫我抽完</button><button class="link" data-act="manual">改用實體牌</button><button class="link" data-act="restart">重新開始</button></div>`;return}
+  const rows=[0,1,2].map(r=>`<div class="fan">${S.deck.slice(r*15,r*15+15).map((id,j)=>{const k=j-7;return `<button class="bk${S.slots.includes(id)?" gone":""}" data-draw="${r*15+j}" aria-label="蓋著的牌 ${r*15+j+1}" style="--n:${r*15+j};--r:${k*1.1}deg;--ty:${(k*k*.45).toFixed(1)}px"><span>${BACK}</span></button>`}).join("")}</div>`).join("");
+  el.innerHTML=`<h2>第 ${n+1} 張：${title(n)}</h2><p class="sub">想著你的問題，憑直覺點一張。</p><div class="fans${S.slots.some(Boolean)?"":" deal"}">${rows}</div><div class="row"><button class="btn side" data-act="auto">${S.slots.length>1?"幫我抽完":"幫我抽"}</button><button class="link" data-act="manual">改用實體牌</button><button class="link" data-act="restart">重新開始</button></div>`;return}
  const c=byId[S.slots[S.sel]],d=nextDown();
- if(!c||!S.open[S.sel]){el.innerHTML=`<h2>牌已就位</h2><p class="sub">照順序翻開，或直接點牌陣上的任何一張。</p><div class="row"><button class="btn main" data-flip="${d}">翻開第 ${d+1} 張：${title(d)}</button><button class="link" data-act="openall">全部翻開</button><button class="link" data-act="restart">重新開始</button></div>`;return}
+ if(!c||!S.open[S.sel]){el.innerHTML=`<h2>牌已就位</h2><p class="sub">${S.slots.length>1?"照順序翻開，或直接點牌陣上的任何一張。":"準備好了，就把它翻開。"}</p><div class="row"><button class="btn main" data-flip="${d}">${S.slots.length>1?`翻開第 ${d+1} 張：${title(d)}`:"翻開這張牌"}</button>${S.slots.length>1?`<button class="link" data-act="openall">全部翻開</button>`:""}<button class="link" data-act="restart">重新開始</button></div>`;return}
  const q=SPREADS[S.mode].pos[S.sel];
- el.innerHTML=`<article class="sheet" style="--c:${ART[c.id][0]}"><p class="pos">第 ${S.sel+1} 張，${q[0]}：${q[1]} <span class="en">${q[2]}</span></p>${detail(c)}
-<div class="row">${d>=0?`<button class="btn main" data-flip="${d}">翻開第 ${d+1} 張：${title(d)}</button><button class="link" data-act="openall">全部翻開</button>`:`<button class="btn main" data-act="toall">看六張整體解讀</button>`}<button class="link" data-copy="${c.id}">複製咒語</button><button class="link" data-pick="${S.sel}">換一張牌</button></div></article>`}
+ el.innerHTML=`<article class="sheet" style="--c:${ART[c.id][0]}"><span class="arch plate">${art(c.id)}</span><p class="pos">${q[0]?`第 ${S.sel+1} 張，${q[0]}：`:""}${q[1]} <span class="en">${q[2]}</span></p>${detail(c)}
+<div class="row">${d>=0?`<button class="btn main" data-flip="${d}">翻開第 ${d+1} 張：${title(d)}</button><button class="link" data-act="openall">全部翻開</button>`:`<button class="btn main" data-act="toall">${S.slots.length>1?`看${CN[S.slots.length]}張整體解讀`:"寫下筆記"}</button>`}<button class="link" data-copy="${c.id}">複製咒語</button><button class="link" data-pick="${S.sel}">換一張牌</button></div></article>`}
 const detail=c=>`<h2>${esc(c.name_zh)}</h2><p class="en">${esc(c.name_en)}</p><p class="mean">${esc(c.meaning)}</p><p class="spell">${esc(c.incantation)}</p><dl class="facts"><dt>礦石</dt><dd><i class="gem"></i>${esc(c.crystal)}</dd><dt>典故</dt><dd>${esc(c.lore)}</dd></dl>`;
 function all(){const el=$("#all");el.hidden=!done();if(!done())return;
- el.innerHTML=`<h2>整體解讀</h2><div class="reads">${SPREADS[S.mode].pos.map((q,i)=>{const c=byId[S.slots[i]];return `<div class="read"><h3>${i+1}　${q[1]}</h3><strong>${esc(c.name_zh)}</strong><p>${esc(c.meaning)}</p></div>`}).join("")}</div>
+ const many=S.slots.length>1;el.innerHTML=`${many?"<h2>整體解讀</h2>":""}<div class="reads"${many?"":" hidden"}>${SPREADS[S.mode].pos.map((q,i)=>{const c=byId[S.slots[i]];return `<div class="read"><h3>${i+1}　${q[1]}</h3><strong>${esc(c.name_zh)}</strong><p>${esc(c.meaning)}</p></div>`}).join("")}</div>
 <label class="f" for="nt">我的筆記</label><textarea id="nt" class="q" rows="3" placeholder="這次占卜給你什麼感覺？">${esc(S.notes)}</textarea>
-<p class="lore">這次占卜和筆記會自動存進「占卜紀錄」。</p><div class="row" style="margin-top:18px"><button class="btn main" data-act="restart">再占卜一次</button><button class="btn side" data-act="copyall">複製全部解讀</button><button class="link" data-act="closeall">把牌全部蓋回</button></div>`}
+<p class="lore">這次占卜和筆記會自動存進「占卜紀錄」。</p><div class="row" style="margin-top:18px"><button class="btn main" data-act="restart">再占卜一次</button><button class="btn side" data-act="copyall">複製解讀</button><button class="link" data-act="closeall">${many?"把牌全部蓋回":"把牌蓋回"}</button></div>`}
 function record(){if(!done())return;const d=new Date(),z=n=>String(n).padStart(2,"0"),old=log.find(x=>x.id===S.id);
  if(!S.id||!old)S.id="r"+Date.now();
  const r={id:S.id,date:old?old.date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`,spreadType:S.mode,question:S.question,notes:S.notes,slots:[...S.slots]};
  old?Object.assign(old,r):log.unshift(r);save(K.log,log)}
 
-function flip(i){S.open[i]=true;S.sel=i;keep();record();keep();
- document.querySelectorAll("#bd .slot").forEach((s,j)=>{s.classList.toggle("on",j===i);const c=$(".card",s);if(c)c.classList.toggle("down",!S.open[j]);const b=$("button",s);if(S.open[j]&&S.slots[j])b.setAttribute("aria-label",`第 ${j+1} 張 ${title(j)}：${byId[S.slots[j]].name_zh}`)});
+function flip(i,onBoard){S.open[i]=true;S.sel=i;keep();record();keep();
+ document.querySelectorAll("#bd .slot,#strip [data-i]").forEach(s=>{const j=+s.dataset.i;s.classList.toggle("on",j===i);const c=$(".card",s);if(c)c.classList.toggle("down",!S.open[j]);const b=$("button",s);if(S.open[j]&&S.slots[j])b.setAttribute("aria-label",`第 ${j+1} 張 ${title(j)}：${byId[S.slots[j]].name_zh}`)});
  panel();all();
- if(innerWidth<=820)setTimeout(()=>$("#panel").scrollIntoView({block:"start"}),650)}
+ if(innerWidth<=820){const go=()=>$("#col")?.scrollIntoView({block:"start"});onBoard||S.slots.length<2?setTimeout(go,650):go()}}
 function put(i,id,open){S.slots[i]=id;S.open[i]=open;if(open)S.sel=i;if(full()){S.step="read";if(!done())S.sel=-1}keep();record();keep();const y=scrollY,f=full();desk();if(f&&innerWidth<=820&&!open)scrollTo(0,0);else scrollTo(0,y)}
 function shuffle(){const a=CARDS.map(c=>c.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
-function book(){app.innerHTML=`<div class="top"><h1>牌卡圖鑑</h1><input class="s" id="find" type="search" aria-label="搜尋牌卡" placeholder="搜尋牌名、礦石或牌義"></div><div class="grid" id="g"></div>`;grid($("#g"),"",CARDS,"data-card")}
+function book(){app.innerHTML=`<div class="top"><div><h1>45 張牌義</h1><p class="lore" style="margin:4px 0 0">點一張牌，看完整牌義、咒語、礦石與典故。</p></div><div class="row hm"><button class="btn main" data-go="play">${S.step==="ask"?"開始占卜":"繼續占卜"}</button><input class="s" id="find" type="search" aria-label="搜尋牌卡" placeholder="搜尋牌名、礦石或牌義"></div></div><div class="grid" id="g"></div>`;grid($("#g"),"",CARDS,"data-card")}
 function grid(el,k,list,attr){k=k.trim().toLowerCase();const r=list.filter(c=>!k||[c.name_zh,c.name_en,c.crystal,c.meaning].join(" ").toLowerCase().includes(k));
  el.innerHTML=r.length?r.map(c=>`<button ${attr}="${c.id}" aria-label="${esc(c.name_zh)} ${esc(c.name_en)}">${still(c)}</button>`).join(""):`<p class="empty" style="grid-column:1/-1">找不到符合的牌，換個關鍵字試試。</p>`}
 function openCard(id){const c=byId[id];dlg.innerHTML=`<article class="sheet" style="--c:${ART[id][0]}"><div class="dx"><div>${still(c)}</div><div>${detail(c)}
@@ -300,31 +336,50 @@ function openCard(id){const c=byId[id];dlg.innerHTML=`<article class="sheet" sty
 let pickAt=0;const pickList=()=>CARDS.filter(c=>!S.slots.includes(c.id));
 function openPick(i){pickAt=i;dlg.innerHTML=`<div class="pick"><div class="top" style="margin:0"><h2>第 ${i+1} 張：${title(i)}</h2><button class="link" data-act="close">關閉</button></div><input class="s" id="pf" type="search" aria-label="搜尋牌卡" placeholder="輸入牌名找牌" style="margin-top:12px"><div class="grid" id="pg"></div></div>`;dlg.setAttribute("aria-label","選牌");grid($("#pg"),"",pickList(),"data-choose");dlg.showModal();dlg.scrollTop=0}
 
-function logs(){app.innerHTML=`<div class="top"><h1>占卜紀錄</h1></div>${log.length?log.map(x=>`<div class="his"><button class="open" data-log="${esc(x.id)}"><strong>${esc(x.question||"沒有寫下問題")}</strong><span>${esc(x.date)}　${SPREADS[x.spreadType==="broom"?"broom":"hat"].name}</span><span>${(x.slots||[]).map(i=>byId[i]?esc(short(byId[i])):"未抽").join("、")}</span></button><button class="link" data-del="${esc(x.id)}" aria-label="刪除「${esc(x.question||x.date)}」">刪除</button></div>`).join(""):`<p class="empty">還沒有紀錄。完成一次占卜後，會自動存在這裡。</p><button class="btn main" data-go="play">開始占卜</button>`}`}
+function logs(){app.innerHTML=`<div class="top"><h1>占卜紀錄</h1><div class="row"><button class="btn side" data-act="backup">備份到檔案</button><button class="btn side" data-act="pickfile">還原備份</button><input type="file" id="bkf" accept=".json,application/json" hidden></div></div><p class="lore" style="margin:-10px 0 14px">紀錄只存在這台裝置的瀏覽器裡。${load(K.bk,"")?`上次備份：${esc(load(K.bk,""))}`:"還沒有備份過。"}</p>${log.length?log.map(x=>`<div class="his"><button class="open" data-log="${esc(x.id)}"><strong>${esc(x.question||"沒有寫下問題")}</strong><span>${esc(x.date)}　${SPREADS[modeOf(x.spreadType)].name}</span><span>${(x.slots||[]).map(i=>byId[i]?esc(short(byId[i])):"未抽").join("、")}</span></button><button class="link" data-del="${esc(x.id)}" aria-label="刪除「${esc(x.question||x.date)}」">刪除</button></div>`).join(""):`<p class="empty">還沒有紀錄。完成一次占卜後，會自動存在這裡。</p><button class="btn main" data-go="play">開始占卜</button>`}`}
+
+const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
+async function backup(){
+ if(!log.length&&!Object.values(cardNotes).some(Boolean))return toast("還沒有紀錄或筆記可以備份");
+ const f=new File([JSON.stringify({app:"witch-oracle",version:1,savedAt:new Date().toISOString(),log,cardNotes},null,1)],`女巫神諭備份_${today()}.json`,{type:"application/json"});
+ let shared=false;
+ if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});shared=true}catch(e){if(e.name==="AbortError")return}}
+ if(!shared){const a=document.createElement("a");a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+ save(K.bk,today());if(view==="log")render();toast(`已備份 ${log.length} 筆紀錄`)}
+async function restore(file){let d;try{d=JSON.parse(await file.text())}catch(e){}
+ if(!d||d.app!=="witch-oracle"||!Array.isArray(d.log))return toast("這不是女巫神諭的備份檔，沒有更動任何紀錄");
+ const str=x=>typeof x==="string"?x:"",have=new Set(log.map(x=>x.id));let n=0;
+ for(const x of d.log){if(!x||typeof x!=="object"||!str(x.id)||have.has(x.id))continue;
+  log.push({id:x.id,date:str(x.date),spreadType:modeOf(x.spreadType),question:str(x.question),notes:str(x.notes),slots:blank(modeOf(x.spreadType),"").map((_,i)=>byId[x.slots?.[i]]?x.slots[i]:"")});have.add(x.id);n++}
+ log.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ let m=0;for(const c of CARDS){const v=str(d.cardNotes?.[c.id]);if(v&&!cardNotes[c.id]){cardNotes[c.id]=v;m++}}
+ save(K.log,log);save(K.note,cardNotes);render();toast(n||m?`已還原 ${n} 筆紀錄、${m} 則牌卡筆記`:"備份裡的內容這裡都有了")}
+document.addEventListener("change",e=>{if(e.target.id==="bkf"&&e.target.files[0]){restore(e.target.files[0]);e.target.value=""}});
 
 const acts={
-start(){S={...S,step:"draw",deck:shuffle(),slots:Array(6).fill(""),open:Array(6).fill(false),sel:-1,id:"",notes:""};keep();render();scrollTo(0,0)},
+backup,pickfile(){$("#bkf").click()},
+start(){S={...S,step:"draw",deck:shuffle(),slots:blank(S.mode,""),open:blank(S.mode,false),sel:-1,id:"",notes:""};keep();render();scrollTo(0,0)},
 manual(){if(S.step==="ask")acts.start();S.step="manual";keep();render()},
 todraw(){S.step="draw";keep();render()},
 auto(){const rest=S.deck.filter(x=>!S.slots.includes(x));S.slots=S.slots.map(x=>x||rest.shift());S.step="read";S.sel=-1;if(S.open.every(Boolean))S.sel=0;keep();record();keep();render();scrollTo(0,0)},
-openall(){S.open=Array(6).fill(true);flip(S.sel>=0?S.sel:0)},
-closeall(){S.open=Array(6).fill(false);S.sel=-1;keep();render();scrollTo(0,0)},
-restart(){const old=S,keepOld=S.slots.some(Boolean)&&!done();S=Object.assign(fresh(),{mode:old.mode});keep();view="play";render();scrollTo(0,0);if(keepOld)toast("已重新開始","復原",()=>{S=old;keep();view="play";render()})},
+openall(){S.open=blank(S.mode,true);flip(S.sel>=0?S.sel:0)},
+closeall(){S.open=blank(S.mode,false);S.sel=-1;keep();render();scrollTo(0,0)},
+restart(){const old=S,keepOld=S.slots.some(Boolean)&&!done();S=fresh(old.mode);keep();view="play";render();scrollTo(0,0);if(keepOld)toast("已重新開始","復原",()=>{S=old;keep();view="play";render()})},
 toall(){$("#all").scrollIntoView()},
 copyall(){copy(`${S.question?`問題：${S.question}\n`:""}${SPREADS[S.mode].name}\n\n`+SPREADS[S.mode].pos.map((q,i)=>{const c=byId[S.slots[i]];return `${i+1}. ${q[1]}：${c.name_zh}（${c.name_en}）\n${c.meaning}\n咒語：${c.incantation}`}).join("\n\n")+(S.notes?`\n\n筆記：${S.notes}`:""))},
 close(){dlg.close()}};
 document.addEventListener("click",e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.go){view=d.go;render();scrollTo(0,0)}
  else if(d.act)acts[d.act]();
- else if(d.mode){S.mode=d.mode;keep();document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",t===b));lore()}
+ else if(d.mode){S={...fresh(d.mode),question:S.question};keep();document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",t===b));lore()}
  else if(d.draw){if(nextEmpty()>=0)put(nextEmpty(),S.deck[+d.draw],false)}
- else if(d.slot){const i=+d.slot;if(!S.slots[i])openPick(i);else if(full()||S.open[i])flip(i);else toast("先把六張抽完，再一起翻牌")}
+ else if(d.slot){const i=+d.slot;if(!S.slots[i])openPick(i);else if(full()||S.open[i])flip(i,!!b.closest("#bd"));else toast(`先把${CN[S.slots.length]}張抽完，再一起翻牌`)}
  else if(d.flip)flip(+d.flip);
  else if(d.pick)openPick(+d.pick);
  else if(d.choose){dlg.close();put(pickAt,d.choose,true)}
  else if(d.card)openCard(d.card);
  else if(d.copy)copy(byId[d.copy].incantation);
- else if(d.log){const x=log.find(r=>r.id===d.log),sl=Array.from({length:6},(_,i)=>byId[x.slots?.[i]]?x.slots[i]:"");S={...fresh(),mode:x.spreadType==="broom"?"broom":"hat",question:x.question||"",notes:x.notes||"",slots:sl,open:sl.map(Boolean),deck:shuffle(),id:x.id,step:sl.every(Boolean)?"read":"manual",sel:0};keep();view="play";render();scrollTo(0,0)}
+ else if(d.log){const x=log.find(r=>r.id===d.log),md=modeOf(x.spreadType),sl=blank(md,"").map((_,i)=>byId[x.slots?.[i]]?x.slots[i]:"");S={...fresh(md),question:x.question||"",notes:x.notes||"",slots:sl,open:sl.map(Boolean),deck:shuffle(),id:x.id,step:sl.every(Boolean)?"read":"manual",sel:0};keep();view="play";render();scrollTo(0,0)}
  else if(d.del){const i=log.findIndex(r=>r.id===d.del),x=log.splice(i,1)[0];save(K.log,log);render();toast("已刪除這筆紀錄","復原",()=>{log.splice(i,0,x);save(K.log,log);render()})}
 });
 document.addEventListener("input",e=>{const t=e.target;
@@ -335,5 +390,6 @@ document.addEventListener("input",e=>{const t=e.target;
  else if(t.id==="pf")grid($("#pg"),t.value,pickList(),"data-choose")});
 render();
 </script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
 </body>
 </html>
