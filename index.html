@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>女巫神諭</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&display=swap">
+<style>
+:root{--table:#15251f;--deep:#0e1a16;--raise:#1d322a;--line:#3a5146;--gold:#cda75f;--cream:#ece3cf;--dim:#a9b5a6;
+--paper:#f2ebdb;--paper2:#e7dec9;--ink:#1d2b25;--ink2:#56635a;--rule:#cfc4aa;
+--serif:"Noto Serif TC","Songti TC","PMingLiU",serif;--sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--table);color:var(--cream);-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.75 var(--sans);min-height:100vh}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:36px}
+.brand{font:700 21px var(--serif);color:var(--cream);white-space:nowrap}
+nav{display:flex;gap:4px}
+nav button{padding:8px 14px;color:var(--dim);border-bottom:2px solid transparent;white-space:nowrap}
+nav button:hover{color:var(--cream)}
+nav button[aria-current=page]{color:var(--gold);border-color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 24px;border-radius:4px;font-weight:600;text-align:center}
+.main{background:var(--gold);color:var(--deep)}.main:hover{background:#dfbd7b}
+.side{border:1px solid var(--line);color:var(--cream)}.side:hover{border-color:var(--gold)}
+.link{color:var(--gold);text-decoration:underline;text-underline-offset:4px;padding:8px 0;text-align:left}
+.link:hover{color:var(--cream)}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+
+/* 提問 */
+#ask{max-width:860px;margin:0 auto}
+#ask h1{font-size:clamp(27px,4.500vw,38px);margin-bottom:18px}
+.q{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:15px 18px;font:400 19px/1.6 var(--serif);resize:vertical;display:block}
+.q::placeholder{color:#84927f}
+#ask h2{font-size:21px;margin:38px 0 14px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tile{display:grid;grid-template-columns:128px 1fr;gap:22px;align-items:center;text-align:left;padding:22px;border:1px solid var(--line);border-radius:6px;background:var(--deep)}
+.tile:hover{border-color:var(--dim)}
+.tile[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold);background:var(--raise)}
+.tile strong{display:block;font:700 20px/1.4 var(--serif)}
+.tile ol{margin:8px 0 0;padding-left:1.4em;color:var(--dim);font-size:15px;line-height:1.7}
+.lore{color:var(--dim);font-size:15px;margin:14px 0 0;max-width:44em}
+#ask .row{margin-top:28px}
+
+/* 牌 */
+.card{display:block;width:100%;aspect-ratio:2/3;container-type:inline-size;perspective:700px;border-radius:5cqw;position:relative}
+.in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
+.card.down .in{transform:rotateY(180deg)}
+.face,.back{position:absolute;inset:0;border-radius:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 5px 14px #0007}
+.back{transform:rotateY(180deg)}
+.face{background:var(--paper);color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:7cqw 7cqw 5cqw}
+.face::before{content:"";position:absolute;inset:3.500cqw;border:1px solid #1d2b2566;border-radius:46cqw 46cqw 3px 3px;pointer-events:none}
+.face svg{width:72cqw;margin-top:12cqw;flex:none}
+.face .nm{margin:auto 0;text-align:center;text-wrap:balance;width:100%}
+.face b{display:block;font:700 max(10.500px,11.500cqw)/1.2 var(--serif)}
+.face em{display:block;font:400 max(9px,8.500cqw)/1.15 var(--serif);color:var(--ink2);margin-top:1.500cqw}
+@container (max-width:84px){.face svg{width:56cqw;margin-top:7cqw}}
+.back svg,.bk svg{display:block;width:100%;height:100%}
+.art{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.art .a{fill:color-mix(in srgb,var(--c) 62%,var(--paper))}.art .k{fill:var(--ink)}.art .e{fill:color-mix(in srgb,var(--c) 45%,#fff);stroke:none}
+.art .b{stroke-width:5}.art .m{stroke-width:3}.art .w{stroke:color-mix(in srgb,var(--c) 62%,var(--paper));stroke-width:12;stroke-linecap:butt}
+.art .l{stroke:var(--paper);stroke-width:1.600}.art .p,.art .p circle{fill:var(--paper)}
+
+/* 牌陣 */
+.board{position:relative;width:100%;container-type:inline-size}
+.sil{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:#cda75f12;stroke:#cda75f8c;stroke-width:.45}
+.slot{position:absolute;width:var(--w);left:var(--x);top:var(--y)}
+.slot .hole{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:2/3;border:1px dashed #a9b5a699;border-radius:6px;background:#0e1a16d9;font:600 6cqw var(--serif);color:var(--dim)}
+.slot .hole:hover{border-color:var(--gold);color:var(--gold)}
+.slot.next .hole{border:2px solid var(--gold);color:var(--gold)}
+.slot.on .face,.slot.on .back{box-shadow:0 0 0 3px var(--gold),0 5px 14px #0007}
+.slot button{display:block;width:100%}
+.lab{position:absolute;top:100%;left:50%;transform:translateX(-50%);width:29cqw;text-align:center;font-size:clamp(12.500px,3.200cqw,15px);line-height:1.35;padding-top:1.4cqw;color:var(--cream)}
+.lab i{font-style:normal;color:var(--gold)}
+.lab.r{top:50%;left:calc(100% + 3cqw);transform:translateY(-50%);text-align:left;padding:0;width:34cqw}
+.slot[data-i="3"] .lab.r{left:calc(100% + 7cqw)}
+.mini{pointer-events:none}.mini .sil{stroke-width:1}
+.mini .slot span{display:flex;align-items:center;justify-content:center;aspect-ratio:2/3;background:var(--paper);color:var(--ink);border-radius:2px;font:700 12px var(--serif)}
+
+/* 占卜桌 */
+.desk{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:56px;align-items:start}
+.desk-q{font:600 clamp(20px,2.600vw,26px)/1.5 var(--serif);margin-bottom:26px;text-wrap:balance}
+.panel h2{font-size:clamp(23px,3vw,30px)}
+.panel .sub{color:var(--dim);margin:6px 0 20px}
+.fan{display:flex;padding-left:0;margin-bottom:-6%;isolation:isolate}
+.bk{flex:1 1 0;min-width:0;position:relative;height:clamp(92px,12vw,132px)}
+.bk span{position:absolute;left:0;top:0;height:100%;aspect-ratio:2/3;border-radius:5px;overflow:hidden;box-shadow:-2px 2px 6px #0008;transform:rotate(var(--r)) translateY(var(--ty));transition:transform .18s;display:block}
+.bk:hover span,.bk:focus-visible span{transform:rotate(var(--r)) translateY(calc(var(--ty) - 14px))}
+.bk:focus-visible{outline:0}.bk:focus-visible span{box-shadow:0 0 0 3px var(--gold)}
+.bk.gone{visibility:hidden}
+.fans{padding:8px 11% 0 0}
+.fans+.row{margin-top:84px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:6px;padding:30px 34px 32px}
+.sheet .pos{font-weight:600;color:var(--ink2);font-size:15px}
+.sheet h2{font-size:clamp(25px,3vw,32px);margin:2px 0 0}
+.en{font-family:var(--serif);color:var(--ink2)}
+.sheet .mean{font:400 18.500px/1.95 var(--serif);margin:18px 0 0;max-width:34em}
+.spell{margin:22px 0 0;padding:16px 0;border:solid var(--rule);border-width:1px 0;font:600 17px/1.85 var(--serif)}
+.facts{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:15.500px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0}
+.gem{display:inline-block;width:11px;height:11px;background:var(--c);transform:rotate(45deg);margin-right:9px;border:1px solid #0004}
+.sheet .link{color:#6b4c12}.sheet .link:hover{color:var(--ink)}
+.sheet .row{margin-top:20px}
+.sheet .main{background:var(--ink);color:var(--paper)}.sheet .main:hover{background:#31473d}
+#all{margin-top:64px;border-top:1px solid var(--line);padding-top:36px}
+#all h2{font-size:27px}
+.reads{margin:18px 0 32px}
+.read{display:grid;grid-template-columns:180px 200px 1fr;gap:28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.read h3{font-size:17px;color:var(--gold)}.read strong{font:700 18px/1.6 var(--serif)}
+label.f{display:block;font-weight:600;margin-bottom:8px}
+
+/* 圖鑑 / 紀錄 */
+.top{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:26px}
+.top h1{font-size:32px}
+.s{background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:10px 14px;width:min(100%,320px)}
+.s::placeholder{color:#84927f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:20px}
+.grid button{transition:transform .18s;border-radius:6px}.grid button:hover{transform:translateY(-5px)}
+.empty{color:var(--dim);padding:28px 0}
+.his{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border-bottom:1px solid var(--line);padding:18px 0}
+.his .open{text-align:left;display:block;width:100%}
+.his .open:hover strong{color:var(--gold)}
+.his strong{font:700 19px/1.5 var(--serif);display:block}
+.his span{color:var(--dim);font-size:15px;display:block}
+dialog{border:0;padding:0;background:none;color:inherit;width:min(860px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:#08100dd9}
+.dx{display:grid;grid-template-columns:230px 1fr;gap:36px}
+.dx textarea,.dx .q{background:#fff9;border-color:var(--rule);font-size:16px}
+.pick{background:var(--table);border:1px solid var(--line);border-radius:6px;padding:26px}
+.pick .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;margin-top:18px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--cream);color:var(--ink);border-radius:4px;padding:11px 20px;display:flex;gap:16px;box-shadow:0 6px 24px #000a;z-index:9;max-width:calc(100vw - 32px)}
+#toast button{font-weight:700;text-decoration:underline;white-space:nowrap}
+@media(max-width:820px){
+.wrap{padding:0 16px 56px}header{margin-bottom:24px;padding:10px 0}.brand{font-size:18px}nav button{padding:10px 9px;font-size:15px}
+.tiles{grid-template-columns:1fr}.tile{grid-template-columns:92px 1fr;padding:16px;gap:18px}.mini .slot span{font-size:10px}
+.desk{grid-template-columns:minmax(0,1fr);gap:32px}.drawing .panel{order:-1}
+.board{max-width:440px;margin:0 auto}
+.sheet{padding:22px 20px 24px}.read{grid-template-columns:1fr;gap:2px}
+.dx{grid-template-columns:1fr;gap:18px}.dx .card{width:150px;margin:0 auto}
+#ask .row .btn.main,.panel .btn.main{width:100%}.grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}
+.pick{padding:18px 14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button class="brand" data-go="play">女巫神諭</button>
+<nav aria-label="主選單"><button data-go="play">占卜</button><button data-go="book">牌卡圖鑑</button><button data-go="log">占卜紀錄</button></nav></header>
+<main id="app"></main>
+</div>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+const CARDS=[{"id": "ankh", "name_en": "Ankh", "name_zh": "生命之符／安卡", "lore": "古埃及永恆生命象徵（亦稱生命之鑰），或與保護符 Sa 相關；常作護身符配戴，如天線引導神聖生命力、抵禦衰敗。", "meaning": "近期可能像行屍走肉、深處空轉，不上不下、失去光澤；握牌凝視符號並默念「力量、健康、生命」三次，3 呼應樂觀與喜悅，助轉化狀態。", "crystal": "Carnelian（紅玉髓）", "incantation": "強健豐沛、生機盎然，免於日常紛爭；生命自暗轉明，前路確實燦爛。"}, {"id": "athame", "name_en": "Athame", "name_zh": "雙刃黑柄祭儀刀／銀匕", "lore": "雙刃銀匕，用於引導與聚焦能量（如畫結界），絕不用於切割世俗物品；與人建立個人連結，恰當使用可穿行界線。", "meaning": "面對難題時你雖能見兩面，卻選了單邊、只看想看的，拖延過久；需敞開心胸檢視雙方與所有可能，才能迎來真相與解方。", "crystal": "Rutilated Quartz（髮晶／金紅石水晶）", "incantation": "前後上下左右環顧，張眼見其全貌，使吾判斷公正無私。"}, {"id": "banshee", "name_en": "Banshee", "name_zh": "報喪女妖", "lore": "愛爾蘭神話女性靈體，多為死亡徵兆與異界信使，常與精靈族 Tuatha De Dannan 相關；多聞其聲少見其形，常於深夜或清晨在窗台或山水間哀號。", "meaning": "預知雖帶沉重卻有先機；眼前將有阻礙需清除，你其實已知其存在卻盼它自行消失，現在必須正面回應。", "crystal": "Bloodstone（血石）", "incantation": "聽從報喪之警，消弭此患；具先見之明，防患於未然。"}, {"id": "bat", "name_en": "Bat", "name_zh": "蝙蝠", "lore": "對環境極敏銳，象徵直覺、夢境與洞見，被視為「黑夜守衛」與生死輪迴（入洞如母體、暮出如重生）；群居重情、具高度同理。", "meaning": "關乎溝通、放下恐懼與不再契合你及家族成長的舊習；新機遇將至，迎向新開始、信賴本能並看穿幻象。", "crystal": "Amazonite（天河石／亞馬遜石）", "incantation": "除舊迎新，卸下早該放下的包袱；掙脫束縛，欣然迎向所有新契機。"}, {"id": "bell", "name_en": "Bell", "name_zh": "鐘／鈴", "lore": "聲音即震動，在魔法中極重要，可調頻、止風暴或召吉能；中世紀相信靈界真實存在，教會亦曾用鐘驅邪，如「喪鐘」防邪靈干擾遺體。", "meaning": "鐘也是警訊與喚醒注意的器物，別忽視象徵；視之為警報，有狀況正需你立刻處理。", "crystal": "Malachite（孔雀石）", "incantation": "聞警即應，防其加劇；以雷霆之速行之，必成無疑。"}, {"id": "besom", "name_en": "Besom", "name_zh": "女巫掃帚", "lore": "源自古埃及羽飾木杖，用於防護與淨化；中世紀女巫掃帚多以草木綁於松、橡、杉、薰衣草或迷迭香枝上，置於壁爐旁擋邪，儀式前也會先掃淨負能量。", "meaning": "該來場大掃除，捨棄無用之人或事，掃走近期圍繞的負能量並迎回正向能量。", "crystal": "Black Kyanite（黑藍晶石）", "incantation": "從天花板掃到地面，負面全出門；還會回來嗎？不，永不再來。"}, {"id": "book-of-shadows", "name_en": "Book of Shadows", "name_zh": "暗影之書", "lore": "女巫記錄研究、想法、咒語與魔藥的魔法書，結合靈性日記與咒語魔藥食譜；祝聖後不宜外傳，傳說梅林的暗影之書為《黃金魔法書》。", "meaning": "提醒留意細節，把事情寫下來、記錄想法與配方；精確表達但保留隱私，並非人生每個面向都該像攤開的書。", "crystal": "Fluorite（螢石）", "incantation": "新的想法與創造不會被忽視；儲存在魔法書裡，永遠遵循它的智慧行事。"}, {"id": "celtic-heart", "name_en": "Celtic Heart", "name_zh": "凱爾特之心", "lore": "心形自古象徵靈性、情緒與道德核心及愛；凱爾特之心由單一連續線條構成，象徵靈魂交融與旅途中的信念、愛之延續。", "meaning": "日常易忽略身邊的愛（家人、伴侶、親友、寵物、靈界與宇宙之愛）；停下腳步提醒自己感恩，可將牌置於心輪汲取能量。", "crystal": "Rose Quartz（粉晶）", "incantation": "輕觸、微笑、眼波流轉、溫暖擁抱；正是這些微小的愛讓我們活得鮮明。"}, {"id": "cerridwens-cauldron", "name_en": "Cerridwen's Cauldron", "name_zh": "凱瑞德溫的大釜", "lore": "大釜象徵轉化、萌芽與蛻變，常喻為偉大神祇的子宮（萬物所出與所歸）；凱瑞德溫為女巫／女祭司，其大釜是靈感（Awen）與宇宙奧秘、智慧醞釀之源。", "meaning": "你守著大釜攪拌新點子一陣子了，現在該把釜移離火源並付諸實行；高火久攪會蒸發精華、前功盡棄。", "crystal": "Geode（晶洞）", "incantation": "這撮那撮皆入釜融合，莫陷暗流；點子就位，蓄勢待發。"}, {"id": "chalice", "name_en": "Chalice", "name_zh": "聖杯", "lore": "四大魔法器具之四；可用於日常飲用，但多用於向神明獻祭或儀式，也能作冥想焦點，雙手齊眉捧持能營造魔法氛圍。", "meaning": "聖杯盛滿液體，液體無定形且時刻變動，如情緒般起伏；你近期情緒快滿溢、差點灑出來，該穩住自己去完成該做的事。", "crystal": "Aquamarine（海藍寶）", "incantation": "雙腳踏實、無須慌亂；以平靜與平衡迎接每個全新一日。"}, {"id": "chinese-dragon", "name_en": "Chinese Dragon", "name_zh": "中國龍", "lore": "仁慈神聖生物，象徵強大且吉祥的力量、豐盛、繁榮、智慧、力量與好運，能祝福並影響生活。", "meaning": "好運不會白白端在銀盤上送來，需靠努力克服阻礙；信任龍提供的工具與自信，汲取好運與美善。", "crystal": "Jade（玉）", "incantation": "跨越欄杆，凌駕其上，給所有問題重重一推；我做得到，自信就是我的終極計畫。"}, {"id": "crystal-ball", "name_en": "Crystal Ball", "name_zh": "水晶球", "lore": "自中世紀歐洲起便為預言師、靈媒與術士所用；伊莉莎白一世的顧問約翰·迪（John Dee）亦以水晶球著稱，並信其能作為與天使溝通的媒介。", "meaning": "代表有必要找出肉眼難見的資訊，解答困擾你的問題——不只關乎未來，也關乎過去，因為昨日形塑明日；連結過去的自己會找到答案。", "crystal": "Quartz（水晶）", "incantation": "引我回溯往昔未蔽之景；願見曾幾何時，撥開迷霧。"}, {"id": "dreamcatcher", "name_en": "Dreamcatcher", "name_zh": "捕夢網", "lore": "夢源於潛意識、多難掌控，常被視為深層渴望與焦慮的顯現；世代為美洲原住民文化一部分，懸掛於床頭或床畔捕捉流經的夢境。", "meaning": "要求你密切留意夢境；在床邊放筆記本寫下來並遵循夢中資訊，其中許多會具預言性，能給你人生特定面向所需的答案。", "crystal": "Prehnite（葡萄石）", "incantation": "眠中意象乃須留存之訊；所載之智保我心定思清，願夢皆被網住。"}, {"id": "eye-of-horus", "name_en": "Eye of Horus", "name_zh": "荷魯斯之眼", "lore": "古老象徵，代表保護、力量與健康；荷魯斯為鷹首天空之神，古埃及將其分為六部分，對應觸、味、聽、思、視、嗅六感接收通道。", "meaning": "承載保護、智慧、療癒與啟示；善用全知之眼喚醒感官與第三眼，更深層調頻周遭世界，你遺漏了太多事物。", "crystal": "Lapis Lazuli（青金石）", "incantation": "閉目靜坐，必脫泥淖；諸多盲點待見，賜我洞見之禮。"}, {"id": "familiar", "name_en": "Familiar", "name_zh": "使魔", "lore": "與女巫共享魔法連結的動物夥伴，傳統多為黑貓；薩滿傳統中未必是實體，也可能是念力體或靈體，現代異教多視其為情感與靈通共振的伴侶。", "meaning": "訊息在於展現真實的你，揭開你封存許久的真相——不只給別人看，也給自己看；別再扛著沉重包袱，走出藏身處展現本色。", "crystal": "Tiger's Eye（虎眼石）", "incantation": "褪去隱身斗篷，如橡樹般挺立；再無須藏匿，今以驕傲展現真我。"}, {"id": "full-moon", "name_en": "Full Moon", "name_zh": "滿月", "lore": "傳統上警示欺瞞、困惑、自欺、情緒波動與不確定性；月亮週期對魔法運作至關重要，滿月正是魔法最有效、最強大的時刻。", "meaning": "放大好壞、既是危機也是轉機；過去隱藏或掩埋的事物正在浮出水面，留意夢境、感受與直覺，善用提升的靈性感知。", "crystal": "Moonstone（月光石）", "incantation": "我願看見過去隱藏之事；打開那扇門的時機已到，讓命運介入吧。"}, {"id": "gargoyle", "name_en": "Gargoyle", "name_zh": "滴水嘴獸／石像鬼", "lore": "附著於建築的奇特石雕，中世紀最盛行，亦見於古埃及、羅馬與希臘；主因為驅邪與導流雨水，另有學說認為源於早期異教神祇與靈獸。", "meaning": "傳說暗夜甦醒巡弋、阻擋身心靈威脅，破曉歸位成石；此牌作警訊：你近來鬆懈了，需要把防護重新架起來。", "crystal": "Black Tourmaline（黑碧璽）", "incantation": "滴水嘴獸展翅，以光驅散負面；無論人靈、晝夜皆護我平安，每日祈願。"}, {"id": "hag", "name_en": "Hag", "name_zh": "老巫婆／智者老嫗", "lore": "民俗中常被描繪為醜陋邪惡的夢魘靈，但也有精靈、自然靈或能變形的女神形象；與老嫗原型相通，多數時候代表智者。", "meaning": "呼應「歲月帶來智慧」；身邊親近之人近月已察覺你的轉變，擁抱新我，別怕用累積的智慧重塑自我或以新面貌示人。", "crystal": "Holey Stone（孔洞石／女巫石）", "incantation": "變遷來去，歲月生智；以此智成長茁壯，再次煥發生機。"}, {"id": "hippogriff", "name_en": "Hippogriff", "name_zh": "鷹馬／駿鷹", "lore": "傳說生物，據稱為獅鷲與母馬後代；著地時笨拙，展翅翱翔時為天空之王，象徵高我與靈性高度，具利爪需敬重與謹慎。", "meaning": "提醒人們未必看見你真實的一面，因為你近期太過「接地」，靈氣被壓低、只露出笨拙生硬的那面；現在該展翅高飛了。", "crystal": "Peacock Ore（孔雀銅礦）", "incantation": "展翅騰空、嘯破沉悶；愈高愈自由，輕如風時方為真我。"}, {"id": "hourglass", "name_en": "Hourglass", "name_zh": "沙漏", "lore": "提醒時間流逝與生命有限的象徵，據信源自十四世紀左右的中世紀歐洲，常見於海上船隻、教堂、住家與工作場所。", "meaning": "時間至關重要；有一件你一直在拖延的事情需要去完成，而時間正快速耗盡，不要再拖延下去了。", "crystal": "Golden Calcite（黃方解石／金方解石）", "incantation": "就像愛麗絲的白兔，我約會要遲到了；時間飛逝，不再拖延，現在就是行動之時。"}, {"id": "labyrinth", "name_en": "Labyrinth", "name_zh": "迷宮", "lore": "與「完整」相關的古老符號，數千年來用作冥想與祈禱工具；平面路徑沒有死胡同，是單一連續道路，與一般迷宮不同。", "meaning": "象徵回到最深核心再走入世界的旅程，可在靈性、心智或實際層面行走，建立神聖空間並帶你跳出小我；現在正是重新認識內在自我的時刻。", "crystal": "Sodalite（方鈉石）", "incantation": "尋新我而迷失，本不該至此；引我歸起點，因那正是原初計畫。"}, {"id": "lightning", "name_en": "Lightning", "name_zh": "閃電", "lore": "象徵力量與毀滅；古羅馬、希臘與早期文明敬畏閃電源於對靈界的信仰，宙斯便以雷電威嚇或懲罰凡人，聖經傳統中也與路西法有深層連結。", "meaning": "多與突如其來的神聖介入有關，是高維度發出的警訊；看清生活裡正在運作的創意或破壞性力量並妥善應對，若忽視警訊，雷擊真的可能落下。", "crystal": "Opal（蛋白石）", "incantation": "既得警訊，當警覺無恙；示我所當見，願愛與光包覆我身。"}, {"id": "magickal-candles", "name_en": "Magickal Candles", "name_zh": "魔法蠟燭", "lore": "躍動的燭火代表火元素，數世紀來都是女巫工具；燭身由土、風、水組成，燭芯代表靈性潛能，燃燒時吸收並釋放能量。", "meaning": "點燃蠟燭、專注所求、讓意念之火燃燒；只要渴望夠深，此刻一切皆有可能。", "crystal": "Garnet（石榴石）", "incantation": "藉此明火，願望得以成真；引火啟發，帶我所求而來。"}, {"id": "magick-wand", "name_en": "Magick Wand", "name_zh": "魔杖", "lore": "史上最古老且具代表性的魔法工具，能向任何時空傳遞能量、聚焦施法；多取自落枝而非活樹，材質決定用途（如蘋果木占卜、黑檀木防禦、橡木守護與豐盛）。", "meaning": "象徵聚焦能量、定點施法；抽到此牌代表你獲得實現久未達成之事的能力，或做出人生必要改變的能力，用它集中能量去實現。", "crystal": "Scepter Crystal（權杖水晶）", "incantation": "魔杖在手，未來可期；助我拂去昨日無用舊習，變革必要且善，今欣然接納。"}, {"id": "merkabah", "name_en": "Merkabah", "name_zh": "梅爾卡巴／光體戰車", "lore": "據稱是揚升大師用來連結高維度與同頻者的神聖光體載具；由兩個星形四面體組成，上指者為陽、順時針轉動，下指者為陰、逆時針轉動。", "meaning": "動機是顯化的根基；若出於恐懼與限制，得到的便是如此；若出於真心與內在力量，便沒有限制、豐盛自會降臨。", "crystal": "Selenite（透石膏／石膏晶）", "incantation": "推倒囚禁恐懼的牆、拋開限制；信賴心底力量，此刻正是全新起點。"}, {"id": "merlin", "name_en": "Merlin", "name_zh": "梅林", "lore": "威爾斯文學與亞瑟王傳說中最迷人的人物之一，集巫師、術士與魔法師於一身，輔佐四代不列顛國王；人性的弱點也導致其最終殞落。", "meaning": "我們終究只是凡人；盡力而為、順應內心，並原諒一路上的跌撞，才是心境平和與寧靜的關鍵。", "crystal": "Flint（燧石）", "incantation": "今喚梅林智慧；善待自我、允准不完美，接納失足正是關鍵。"}, {"id": "mirror", "name_en": "Mirror", "name_zh": "鏡子", "lore": "歷史悠久，早期多為深靜水面；羅馬人約西元 1 年發明玻璃鏡，中世紀曾因宗教迷信一度消失，民間傳說鏡子會攝魂或困住靈魂。", "meaning": "鏡子不會說謊，映出真實的自己（好與壞皆然）；別只看表象，深入靈魂檢視——你喜歡所見嗎？還是有需要改變的地方？", "crystal": "Obsidian（黑曜石）", "incantation": "牆上明鏡，迎爾映照全貌；願見己身所有面向，成就更好的我。"}, {"id": "mortar-pestle", "name_en": "Mortar & Pestle", "name_zh": "研缽與杵", "lore": "幾千年來，煉金術士、草藥師、女巫與科學家都使用研缽與杵，將草藥研磨成細緻的糊狀，用來製作魔藥、施法與製香。", "meaning": "象徵陰陽能量合一與平衡、創造工具；現在是開始忙碌行動的時候，為即將到來的事物調配配方，但要非常小心，某些成分可能是有毒的。", "crystal": "Moss Agate（水草瑪瑙）", "incantation": "用研缽與杵混合，把想法與計畫丟進杯中；逐一壓碎研磨，直到完美完成。"}, {"id": "owl", "name_en": "Owl", "name_zh": "貓頭鷹", "lore": "中世紀西歐與中歐傳說貓頭鷹是女巫或巫師的化身；至今仍被視為女巫使魔，具靈性溝通與夜晚祕力，與魔法、薩滿與敏銳感官深連結。", "meaning": "象徵智慧、洞見隱蔽事物、徵兆、欺瞞、觀察與完整真相；信任直覺、留意周遭，你不僅本能知道如何解題，也能看見並促成尚未到來的事。", "crystal": "Iolite（堇青石）", "incantation": "偉大貓頭鷹，信爾揭開盲點；賜我洞見修補殘缺，迎來圓滿結局。"}, {"id": "pentagram", "name_en": "Pentagram", "name_zh": "五芒星", "lore": "古老符號，頂點代表靈性，其餘四點對應土、風、火、水四元素；外圈圓環代表生命與能量的持續流動。", "meaning": "汲取此牌能量，這是心靈與靈性凌駕物質的時刻，眼前阻礙可輕易清除；用食指沿牌面描繪五芒星，藉自身意志促成行動。", "crystal": "Smoky Quartz（煙晶／茶晶）", "incantation": "「莫使惡意通行」，五芒星如是說；駕馭吾能、行穩致遠，以意志速清一切廢墟陳跡。"}, {"id": "phoenix", "name_en": "Phoenix", "name_zh": "鳳凰", "lore": "極為長壽的神秘魔法生物；希臘神話中浴火重生、象徵結束即新開始，古埃及則象徵落日與旭日。", "meaning": "象徵重生；可能體現在低落時重新振作並做出必要改變，或掙脫阻礙的枷鎖。無論現在多艱難，你很快就會浴火重生、重新開始。", "crystal": "Petrified Wood（矽化木／木化石）", "incantation": "我將從灰燼中崛起，煥然一新；留下的傷疤將不再被看見，健康強壯並主宰人生。"}, {"id": "raven", "name_en": "Raven", "name_zh": "渡鴉", "lore": "常與厄運、死亡、哀傷聯想，但古老象徵多為正面；被視為最具預言力與高智商的鳥類，象徵心智、思想與智慧，也是天地間的信使。", "meaning": "傾聽渡鴉的鳴叫，向紗幕另一側敞開心智；先祖與逝者的智慧就在眼前，花時間聆聽並向他們提問，自會得到回應。", "crystal": "Red Jasper（紅碧玉）", "incantation": "雙耳已敞，請直言相告；求爾古老智慧，屈膝致謝，無爾便無我。"}, {"id": "salamander", "name_en": "Salamander", "name_zh": "火蜥蜴／蠑螈", "lore": "獨特多變的生物，象徵元素為火；喜居朽木，斷尾斷肢可再生，象徵更新、再生、重生與成長，提醒沒有徹底的失去。", "meaning": "造訪需要改變、渴望進化之人，揭示如何用意志能量改寫環境；此時的變動具意義、正向且具啟發性，請覺察並順應調適。", "crystal": "Fire Opal（火蛋白石）", "incantation": "曾失皆可補，萬物皆可重尋；擁抱轉變、為我所用，恐懼與負面皆退散。"}, {"id": "scarab", "name_en": "Scarab", "name_zh": "聖甲蟲／金龜子", "lore": "古埃及常見護身符，源自糞金龜（Scarabaeus sacer），常製成珠寶或護身符祈求力量與更新；象形文字象徵生成、成為與轉化。", "meaning": "你努力想改變世界已久，且比預期更吃力；世事非鐵板一塊，任何事都能被改寫或轉化，即便像爬坡也要效法甲蟲的毅力。", "crystal": "Turquoise（綠松石）", "incantation": "攀陡坡、雙腿微顫卻滿懷希望；只要持續堅持，便無所畏懼。"}, {"id": "silver-box", "name_en": "Silver Box", "name_zh": "銀盒", "lore": "銀色代表直覺、想像與幻象，與月亮及女性力量連結，能帶來平衡並協助情緒與身體的釋放與淨化；盒子則用於收納與守護珍貴之物。", "meaning": "近期思緒與情緒容易分散、放飛而沒收好；每天花五分鐘看這張牌，在心中打開蓋子把零散念頭歸檔，很快會派上用場。", "crystal": "Hematite（赤鐵礦）", "incantation": "念頭與靈感入盒，如狡猾小狐狸般不再溜走；穩妥封存，留待來日所用。"}, {"id": "skeleton-key", "name_en": "Skeleton Key", "name_zh": "萬能鑰匙", "lore": "古希臘將其與掌管一切魔法的赫卡忒（Hecate）連結；羅馬人視其為守護家宅、阻絕邪惡的象徵，能開啟物理與靈性之門、打破阻礙。", "meaning": "當你受困、暫時缺乏希望或點子時，藉鑰匙象徵開啟新展望與解法；將牌舉至眉心（第三眼），觀想上鎖的門並用鑰匙打開。", "crystal": "Aventurine（東菱玉／砂金石）", "incantation": "鎖皆有鑰，順風如拂；多數門扉輕易敞開，手中之鑰為隱喻，開啟昔日緊閉之門。"}, {"id": "skull", "name_en": "Skull", "name_zh": "頭骨", "lore": "最古老且強大的象徵之一，詮釋多元；常見於死亡與有限性，哲學上則視為智慧、靈魂與生命火花的所在。", "meaning": "戴玫瑰花冠的頭骨呼應「把握當下（carpe diem）」；覺察生命有限，別把簡單事物視為理所當然，珍惜每一天並善用時間。", "crystal": "Jet（黑玉／煤精）", "incantation": "此刻簡化生活，享單純之樂、去紛爭；日日皆恩典、時光飛逝，自今修正言行。"}, {"id": "spider", "name_en": "Spider", "name_zh": "蜘蛛", "lore": "古老的力量、神秘與成長象徵；訊息多在織網之中，對勤奮的蜘蛛而言，一切關乎生存。", "meaning": "提醒留意所做的抉擇；無論走哪條路，都是在編織自己的實相，按你所願織網即可。網破了就重織並繼續前行。", "crystal": "Chiastolite（空晶石／十字石）", "incantation": "蛛網細織，破則修補；隨心織網，俐落契合我志。"}, {"id": "toad", "name_en": "Toad", "name_zh": "蟾蜍", "lore": "數千年來與神話、民俗、魔法相連；部分文化視其為好運、庇護、轉厄為吉與寶藏守護者，從蝌蚪蛻變為成體使其成為重生象徵。", "meaning": "代表你可能正經歷生活或靈性層面的轉變；呼喚蟾蜍引導你走過過渡期、平順切換狀態，以細膩卻強大的方式支持蛻變。", "crystal": "Serpentine（蛇紋石）", "incantation": "有來有去，變如潮汐；如今接納所至，因皆為我之最佳安排。"}, {"id": "triple-goddess", "name_en": "Triple Goddess", "name_zh": "三重女神", "lore": "現代異教常見象徵，對應少女（Maiden）、母親（Mother）、老嫗（Crone）與月相盈虧（上弦月、滿月、下弦月）。", "meaning": "生命按循環運作，三重面向每天都在我們身上流轉；透過冥想不同面向，能穿透世俗看見神聖並更認識自己。", "crystal": "Rainbow Moonstone（彩月光石）", "incantation": "少女、母親與老嫗各有智慧；願見三相之貌，明瞭各自所映照之意。"}, {"id": "unicorn", "name_en": "Unicorn", "name_zh": "獨角獸", "lore": "傳說可活千年、最尊貴的生物，象徵魔法、奇蹟、純潔、天真與迷魅；公角與母身象徵對立統一、靈魂之光。", "meaning": "希望與可能性的象徵；藉獨角獸找回內在赤子之心，避免被現實磨得冷酷麻木，連結其力量營造自由感並紓解壓力。", "crystal": "Rhodochrosite（菱錳礦／紅紋方解石）", "incantation": "喜悅、自由與可能，祈求賜予；願褪去紛爭與摩擦，換來平靜祝福。"}, {"id": "witch", "name_en": "Witch", "name_zh": "女巫", "lore": "遠古時期女巫受敬重與崇拜，尊崇生命與大地循環、四季、生老病死，也是疾病與危難時的指引者與療癒者。", "meaning": "女巫本身就是魔法工具，是最具力量的牌；專注、定力與渴望都在你體內，切勿懷疑或忽視內在力量。", "crystal": "Amber（琥珀）", "incantation": "我信體內之力，善用此禮解放自我；我有能力行我所當行，對此深信不疑。"}, {"id": "witchs-bottle", "name_en": "Witch's Bottle", "name_zh": "女巫瓶", "lore": "古老強大的咒具，裝入尖銳物後密封埋藏以困住負能量；最早文獻見於 17 世紀伊莉莎白時期英格蘭，只要隱蔽、未受碰觸且完好就持續生效。", "meaning": "常在你感到受威脅、意識或潛意識尋求保護時出現；危險確實存在，適合製作實體女巫瓶或心中觀想建立防護。", "crystal": "Black Onyx（黑瑪瑙）", "incantation": "白光護體，祈請庇護遠離一切危險；尖銳之瓶收束威脅，如安全網般牢牢禁錮。"}, {"id": "witchs-circle", "name_en": "Witch's Circle", "name_zh": "女巫結界／魔法圈", "lore": "女巫在儀式前畫圈作為施法庇護所，超越日常時空與顯隱界線，過去與未來在此合一。", "meaning": "即使無法實體前往，心裡也需要神聖空間；結界可透過冥想、言語與觀想建立，象徵合一、圓滿、延續、完整與保護。", "crystal": "Labradorite（拉長石／灰月長石）", "incantation": "神聖空間隨我而行，是我永不退出的避風港；我隨時開啟結界，我是主人、我掌鑰匙。"}, {"id": "witchs-hat", "name_en": "Witch's Hat", "name_zh": "女巫帽", "lore": "尖帽像金字塔一樣能提升能量頻率；寬帽簷象徵魔法圈，高帽頂象徵力量之錐，傳統黑色象徵老嫗女神與神秘學。", "meaning": "此刻你的感官敏銳度提升，有能力處理困擾你數週的問題；也可能有人向你尋求建議，請誠實並留意對方的感受。", "crystal": "Amethyst（紫水晶）", "incantation": "思維屬我，神聖天賦；願問題皆解、故障皆除，轉瞬之間化險為夷。"}];
+// 每張牌：[礦石色, 圖]。a=礦石色塊 k=墨色塊 b=粗線 e=亮點 w=礦石色粗帶
+const ART={
+"ankh":["#c4552d",`<path class="a" d="M50 50C32 36 32 10 50 10S68 36 50 50Z"/><path class="b" d="M50 50V92M24 56H76"/><path d="M50 40C42 32 42 20 50 20S58 32 50 40Z"/><path d="M20 52V60M80 52V60M44 92H56"/>`],
+"athame":["#c79a4a",`<path class="a" d="M50 6 58 24 56 58H44L42 24Z"/><path d="M50 14V58M30 58H70L66 65H34Z"/><path class="k" d="M45 65H55L57 86H43Z"/><circle cx="50" cy="91" r="4.5"/><path d="M22 20l3 6 6 3-6 3-3 6-3-6-6-3 6-3ZM78 32l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z"/>`],
+"banshee":["#8c3b36",`<path class="a" d="M50 12C33 12 29 30 32 46C33 62 24 74 14 88C28 84 36 92 48 84C60 92 68 82 86 88C74 72 67 62 68 46C71 30 67 12 50 12Z"/><path d="M50 21C42 21 39 30 40 38C41 47 46 53 50 53S59 47 60 38C61 30 58 21 50 21ZM34 56C36 66 32 76 26 82M66 56C64 66 68 76 74 82M50 60V80M42 60C44 70 42 76 40 82M58 60C56 70 58 76 60 82"/><ellipse class="k" cx="45.5" cy="34" rx="2" ry="3"/><ellipse class="k" cx="54.5" cy="34" rx="2" ry="3"/><ellipse class="k" cx="50" cy="45" rx="2.6" ry="4.6"/>`],
+"bat":["#4ba79c",`<path d="M64 12a13 13 0 1 0 12 18a11 11 0 0 1-12-18Z"/><path class="a" d="M50 48 45 38 43 48C35 41 21 37 5 41C13 47 15 55 15 64C21 60 28 61 31 67C36 63 42 65 45 73L50 82 55 73C58 65 64 63 69 67C72 61 79 60 85 64C85 55 87 47 95 41C79 37 65 41 57 48L55 38Z"/><path d="M43 50C36 54 32 60 31 66M57 50C64 54 68 60 69 66M41 50C30 50 20 55 15 63M59 50C70 50 80 55 85 63"/><circle class="k" cx="47" cy="51" r="1.6"/><circle class="k" cx="53" cy="51" r="1.6"/>`],
+"bell":["#2f8f63",`<path class="a" d="M50 20C34 20 32 36 31 52C30 62 24 66 20 72H80C76 66 70 62 69 52C68 36 66 20 50 20Z"/><circle cx="50" cy="14" r="6"/><path d="M42 72a8 9 0 0 0 16 0M30 60H70M32 44H68M14 36c-5 9-5 18 0 27M86 36c5 9 5 18 0 27"/>`],
+"besom":["#4b5563",`<path class="b" d="M50 6V54"/><path class="a" d="M43 54H57L74 92 62 88 50 94 38 88 26 92Z"/><path d="M42 59H58M41 65H59M50 65V94M45 65 38 88M55 65 62 88M47 65 44 90M53 65 56 90M50 20c8-1 12-6 12-12-8 0-12 5-12 12ZM50 32c-8-1-12-6-12-12 8 0 12 5 12 12Z"/>`],
+"book-of-shadows":["#6f7fc0",`<path class="a" d="M26 12H78V76H26a6 6 0 0 0-6 6V18a6 6 0 0 1 6-6Z"/><path d="M78 76V88H26a6 6 0 0 1 0-12M30 12V76M34 82H78"/><circle cx="54" cy="44" r="17"/><path class="k" d="M58 32a12.500 12.500 0 1 0 0 24 14 14 0 0 1 0-24Z"/><path d="M36 20h5M36 68h5M67 20h5M67 68h5M78 38h7v12h-7"/>`],
+"celtic-heart":["#dd8f9d",`<path class="a" d="M50 88C18 64 10 44 18 29C26 14 44 17 50 34C56 17 74 14 82 29C90 44 82 64 50 88Z"/><path d="M50 74C32 60 24 48 28 38C33 28 45 32 50 48C55 32 67 28 72 38C76 48 68 60 50 74Z"/><path d="M50 34C36 48 36 62 50 74C64 62 64 48 50 34ZM22 52C36 46 40 60 50 60S64 46 78 52"/>`],
+"cerridwens-cauldron":["#8a6bb0",`<path class="a" d="M18 46H82C88 68 74 84 50 84S12 68 18 46Z"/><path d="M14 38H86V46H14ZM30 81 24 93M70 81 76 93M14 50c-8 4-6 14 3 14M86 50c8 4 6 14-3 14M36 30c-7-8 7-11 0-21M50 30c-7-8 7-11 0-21M64 30c-7-8 7-11 0-21"/><path d="M50 54l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/>`],
+"chalice":["#63aebb",`<path class="a" d="M25 28C27 48 36 57 50 57S73 48 75 28C66 33 58 23 50 28S34 33 25 28Z"/><path d="M24 12C22 44 34 57 50 57S78 44 76 12ZM50 57V78M32 90C34 80 44 79 50 78 56 79 66 80 68 90Z"/><circle class="a" cx="50" cy="67" r="5"/>`],
+"chinese-dragon":["#3f9a6b",`<path class="w" d="M68 28C50 14 28 26 34 42C41 56 72 48 72 66C72 84 40 88 20 74"/><path d="M71 22C48 6 20 22 28 45C36 62 66 54 66 66C66 78 40 82 20 74M64 34C52 24 38 30 41 40C46 50 78 42 78 66C78 90 42 94 20 74L12 66 14 78 8 82Z"/><path class="a" d="M64 24 78 17 93 27 88 32 92 36 78 38 66 36Z"/><path d="M72 19 66 6M79 17 80 5M90 26c7 0 7 9 3 13M34 24l-6-6M28 34l-8-2M30 46l-8 3M76 55l8-3M78 68l8 2M70 80l5 7M52 86l1 7M46 52l-5 9 6 3M60 78l-6-8-6 3"/><circle class="k" cx="79" cy="26" r="1.800"/><circle cx="17" cy="20" r="6"/>`],
+"crystal-ball":["#a9c3cf",`<circle class="a" cx="50" cy="42" r="32"/><path d="M28 66 20 82H80L72 66M16 82H84V90H16ZM30 36c3-9 10-14 18-15"/><path d="M52 32l3 9 9 3-9 3-3 9-3-9-9-3 9-3ZM68 28l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`],
+"dreamcatcher":["#9fbf6c",`<circle class="a" cx="50" cy="35" r="28"/><path d="M50 7 64 59 22 35 74 20 50 63 26 20 78 35 36 59ZM50 2V7"/><circle class="k" cx="50" cy="35" r="3"/><path d="M29 54V68M50 63V74M71 54V68"/><path class="a" d="M29 68c-6 7-5 13 0 18 5-5 6-11 0-18ZM50 74c-6 7-5 14 0 20 5-6 6-13 0-20ZM71 68c-6 7-5 13 0 18 5-5 6-11 0-18Z"/>`],
+"eye-of-horus":["#2f56a6",`<path class="a" d="M10 46C28 28 64 26 84 45C66 60 32 60 10 46Z"/><circle class="k" cx="49" cy="43" r="10"/><circle class="e" cx="52" cy="40" r="2.500"/><path class="b" d="M8 32C32 14 66 14 90 32"/><path d="M84 45H94M40 57C42 70 40 80 36 90L48 84M58 56C62 74 76 84 86 76C92 70 86 62 80 66C76 69 79 74 83 72"/>`],
+"familiar":["#b07a2c",`<path d="M76 10a11 11 0 1 0 10 16a9 9 0 0 1-10-16Z"/><path class="b" d="M66 86C86 88 90 70 80 60"/><path class="k" d="M34 32 32 12 44 22H54L66 12 64 32C65 41 61 46 57 49C68 58 72 74 69 90H29C26 74 30 58 41 49C37 46 33 41 34 32Z"/><ellipse class="e" cx="43" cy="33" rx="3" ry="4"/><ellipse class="e" cx="55" cy="33" rx="3" ry="4"/><path class="l" d="M47 41h4M49 41v3M43 90V74M55 90V74"/>`],
+"full-moon":["#c9cfdd",`<circle class="a" cx="50" cy="44" r="32"/><circle cx="40" cy="36" r="6"/><circle cx="60" cy="30" r="4"/><circle cx="62" cy="50" r="8"/><circle cx="42" cy="58" r="3.500"/><path d="M8 78H40c8 0 8-9 0-9M92 84H52M20 86H42M60 76H86"/>`],
+"gargoyle":["#5b5f63",`<path class="a" d="M37 40C22 12 10 20 6 58C16 50 23 54 27 64C31 55 36 53 40 56ZM63 40C78 12 90 20 94 58C84 50 77 54 73 64C69 55 64 53 60 56Z"/><path class="a" d="M39 42C33 58 33 72 26 82H74C67 72 67 58 61 42Z"/><path d="M38 26 30 8 43 18H57L70 8 62 26C64 38 58 46 50 46S36 38 38 26ZM40 82V66M60 82V66M44 38l3 3 3-3 3 3 3-3M18 82H82V92H18Z"/><path class="k" d="M42 27l6 3-5 2ZM58 27l-6 3 5 2Z"/>`],
+"hag":["#8d8878",`<path class="a" d="M44 12C27 16 25 40 23 60 21 74 17 84 14 92H70C69 72 67 56 62 46 60 26 56 12 44 12Z"/><path d="M49 25C40 27 37 40 42 50L53 51 54 45 64 42 56 34C56 28 53 24 49 25ZM45 43l7 1M40 56C36 68 34 80 34 92M54 58C56 70 56 80 55 92M60 62 78 58"/><circle class="k" cx="51" cy="34" r="1.800"/><path class="b" d="M80 28V92"/><path d="M80 28c-10-2-8-16 2-16s10 10 3 10"/>`],
+"hippogriff":["#8a5aa8",`<path d="M34 92C16 78 6 50 10 10C16 24 24 34 36 42M13 34C20 44 27 49 34 52M15 52C22 60 28 63 33 65M21 70C26 75 30 77 33 78"/><path class="a" d="M32 92C28 70 38 56 36 42C30 22 46 8 62 17C76 20 86 30 84 44C77 38 70 38 63 42C64 56 78 66 80 92Z"/><path d="M62 17 58 5 53 14M42 48c3 5 6 5 9 0M51 50c3 5 6 5 9 0M43 60c3 5 6 5 9 0M53 62c3 5 6 5 9 0M41 72c4 5 7 5 10 0M53 74c4 5 7 5 10 0M66 74c3 4 6 4 9 0M68 26C72 32 74 36 72 38"/><circle class="k" cx="60" cy="27" r="2.600"/>`],
+"hourglass":["#d9a13a",`<path d="M22 8H78V16H22ZM22 84H78V92H22ZM30 16C30 38 46 42 46 50S30 62 30 84M70 16C70 38 54 42 54 50S70 62 70 84"/><path class="a" d="M35 30H65C62 40 53 42 50 50 47 42 38 40 35 30ZM32 84C34 74 44 70 50 66 56 70 66 74 68 84Z"/><path d="M50 50V66M25 16V84M75 16V84"/>`],
+"labyrinth":["#3b5b92",`<circle class="a" cx="50" cy="48" r="40"/><path d="M50 94V74A26 26 0 1 1 76 48M50 74V66A18 18 0 1 1 68 48A18 18 0 0 1 58 64M58 72A26 26 0 0 0 76 48M42 80A33 33 0 1 1 58 80V94M42 80V94"/><circle class="k" cx="50" cy="48" r="4"/><path d="M50 56A8 8 0 1 1 58 48"/>`],
+"lightning":["#d3a8b5",`<path d="M26 40a14 14 0 0 1 2-28 20 20 0 0 1 36-2 15 15 0 0 1 10 30"/><path class="a" d="M54 26 32 60H48L40 94 70 50H53L62 26Z"/><path d="M22 52l-6 12M80 52l-6 12M20 74l-4 8M80 74l-4 8"/>`],
+"magickal-candles":["#9c2f3f",`<path class="a" d="M40 42H60V88H40ZM16 58H32V88H16ZM68 52H84V88H68Z"/><path d="M50 42V34M24 58V51M76 52V45M10 88H90M40 50c4 6 6-2 9 6 3 4 5-4 11-6M16 65c4 4 5-1 8 3M68 60c4 5 6-1 9 4"/><path class="a" d="M50 10c10 12 8 24 0 24s-10-12 0-24ZM24 34c7 8 5 17 0 17s-7-9 0-17ZM76 28c7 8 5 17 0 17s-7-9 0-17Z"/>`],
+"magick-wand":["#b7a7d6",`<path class="b" d="M16 88 60 38"/><path d="M22 74c8 0 8 8 14 6M34 60c8 0 8 8 14 6"/><path class="a" d="M66 10l6 14 15 2-11 10 3 15-13-8-13 8 3-15-11-10 15-2Z"/><path d="M28 18l2.500 6 6 2.500-6 2.500-2.500 6-2.500-6-6-2.500 6-2.500ZM80 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM60 74l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`],
+"merkabah":["#d9d2bd",`<path class="a" d="M50 6 88 70H12Z"/><path class="a" d="M50 94 12 30H88Z"/><path d="M50 6V94M12 70 50 50 88 70M12 30 50 50 88 30M50 6 34 57H66ZM50 94 34 43H66Z"/>`],
+"merlin":["#6c6a5c",`<path class="a" d="M52 4C56 18 64 30 68 42H32C36 28 42 14 52 4Z"/><path class="b" d="M20 45C40 36 60 36 80 45"/><path class="a" d="M33 50C30 70 40 84 50 96C60 84 70 70 67 50C62 58 56 58 50 58S38 58 33 50Z"/><path d="M35 44V52M65 44V52M50 46V54M50 60C44 56 38 60 36 66M50 60C56 56 62 60 64 66M44 72C46 80 48 86 50 92M56 72C54 80 52 86 50 92"/><circle class="k" cx="43" cy="49" r="1.800"/><circle class="k" cx="57" cy="49" r="1.800"/><path d="M50 22l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`],
+"mirror":["#3a3a44",`<ellipse class="a" cx="50" cy="36" rx="22" ry="27"/><ellipse cx="50" cy="36" rx="28" ry="33"/><path d="M46 69H54L56 92a6 4 0 0 1-12 0ZM38 30 52 16M38 42 62 18M50 3c-4-4-8 0-6 3M50 3c4-4 8 0 6 3M22 36c-6-3-6 6-1 5M78 36c6-3 6 6 1 5"/>`],
+"mortar-pestle":["#5d8a55",`<path class="a" d="M18 46H82C82 66 70 78 50 78S18 66 18 46Z"/><path d="M14 40H86V46H14ZM42 78 34 90H66L58 78"/><path class="b" d="M58 40 78 10"/><path d="M34 40C30 28 34 18 30 8M31 18c-7 0-9-4-9-8 6 0 9 3 9 8ZM32 26c7 0 10-4 10-9-7 0-10 4-10 9ZM32 34c-7 0-10-3-10-8 7 0 10 3 10 8Z"/>`],
+"owl":["#5a62a5",`<path class="a" d="M24 14C32 20 42 20 50 20S68 20 76 14C80 28 78 36 78 50C78 72 66 84 50 84S22 72 22 50C22 36 20 28 24 14Z"/><circle cx="38" cy="36" r="11"/><circle cx="62" cy="36" r="11"/><circle class="k" cx="38" cy="36" r="5"/><circle class="k" cx="62" cy="36" r="5"/><path class="k" d="M46 44H54L50 53Z"/><path d="M36 58c3 5 6 5 9 0M46 58c3 5 6 5 9 0M56 58c3 5 6 5 9 0M41 68c3 5 6 5 9 0M51 68c3 5 6 5 9 0M22 50C30 60 32 72 30 78M78 50C70 60 68 72 70 78M8 86H92M42 84v5M58 84v5"/>`],
+"pentagram":["#7a6350",`<circle class="a" cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="37"/><path class="m" d="M50 13 71.700 80 14.800 38.600H85.200L28.300 80Z"/>`],
+"phoenix":["#b0603a",`<path class="a" d="M50 40C38 34 24 26 10 8C6 36 22 54 42 60C43 72 36 84 26 95C40 92 47 86 50 78C53 86 60 92 74 95C64 84 57 72 58 60C78 54 94 36 90 8C76 26 62 34 50 40Z"/><path d="M50 40C44 36 42 26 48 20C54 16 60 22 58 28L64 31 57 33C57 37 54 39 50 40ZM49 19C46 12 50 8 48 3M53 18C54 12 58 10 59 5M18 28C24 40 32 46 42 50M82 28C76 40 68 46 58 50M50 50V76M44 74C42 82 38 88 32 92M56 74C58 82 62 88 68 92"/><circle class="k" cx="52" cy="25" r="1.600"/>`],
+"raven":["#a83f32",`<path class="k" d="M4 32 24 27C30 16 46 17 50 30C66 38 80 54 96 80L74 73 66 80C48 82 32 72 28 54C27 46 27 41 24 37Z"/><circle class="e" cx="35" cy="28" r="2.400"/><path class="l" d="M42 44C52 48 64 60 74 73M38 54C48 58 56 66 64 76"/><path d="M46 78 44 89M56 79 55 89M8 90C30 86 60 92 92 88M80 88c2-7 8-9 13-9-1 6-6 9-13 9Z"/>`],
+"salamander":["#dd6d2b",`<path class="w" d="M48 20C62 32 36 44 50 58C64 70 38 76 58 92"/><path class="a" d="M46 28C36 24 36 10 46 6C58 6 62 20 54 28Z"/><path d="M42 27C54 38 28 46 43 62C54 72 32 78 58 93C50 80 72 74 57 54C48 44 68 38 54 27M56 35 72 28 76 20M72 28 80 30M41 38 26 34 20 26M26 34 18 38M58 62 74 66 80 60M74 66 78 74M40 58 26 64 18 60M26 64 24 73"/><circle class="k" cx="44" cy="14" r="1.700"/><circle class="k" cx="53" cy="14" r="1.700"/><circle class="k" cx="49" cy="40" r="2"/><circle class="k" cx="50" cy="53" r="2"/><circle class="k" cx="52" cy="66" r="2"/>`],
+"scarab":["#2fa3a0",`<circle cx="50" cy="12" r="8"/><path class="a" d="M50 40C28 40 24 58 28 72C32 86 42 90 50 90S68 86 72 72C76 58 72 40 50 40Z"/><path d="M50 46V90M32 44C36 28 64 28 68 44C60 48 40 48 32 44ZM40 32C40 24 60 24 60 32M40 26 34 18M60 26 66 18M30 46 14 36 16 22M70 46 86 36 84 22M26 60H10L6 70M74 60H90L94 70M30 76 16 82 14 92M70 76 84 82 86 92M38 52C34 62 36 74 42 82M62 52C66 62 64 74 58 82"/>`],
+"silver-box":["#6d7076",`<path class="a" d="M14 46H86V84H14Z"/><path d="M14 46 22 22H78L86 46M10 46H90M10 84H90V90H10ZM14 58H86"/><circle cx="50" cy="58" r="9"/><path class="k" d="M50 53a3 3 0 0 1 1.800 5.400L53 64H47L48.200 58.400A3 3 0 0 1 50 53Z"/><path d="M52 28a7 7 0 1 0 6 11 6 6 0 0 1-6-11ZM24 72c5-6 9 4 14-2M62 72c5-6 9 4 14-2M34 12v5M50 6v9M66 12v5"/>`],
+"skeleton-key":["#5b9a68",`<circle class="a" cx="50" cy="24" r="18"/><circle cx="50" cy="24" r="10"/><circle cx="50" cy="24" r="3"/><circle cx="50" cy="3.500" r="3"/><circle cx="29" cy="24" r="3"/><circle cx="71" cy="24" r="3"/><path d="M44 42H56V48H44Z"/><path class="b" d="M50 48V92"/><path class="k" d="M52 70H68V76H62V80H68V88H52Z"/>`],
+"skull":["#33343a",`<path class="a" d="M50 22C28 22 20 38 22 54C23 62 28 66 34 68L35 84C40 90 60 90 65 84L66 68C72 66 77 62 78 54C80 38 72 22 50 22Z"/><ellipse class="k" cx="38" cy="52" rx="7.500" ry="8.500"/><ellipse class="k" cx="62" cy="52" rx="7.500" ry="8.500"/><path class="k" d="M50 62 45 70H55Z"/><path d="M42 76V87M50 76V88M58 76V87"/><g class="p"><circle cx="50" cy="18" r="10"/><circle cx="30" cy="24" r="8.500"/><circle cx="70" cy="24" r="8.500"/><path d="M50 18m-4 0a4 4 0 1 1 5 4M44 22c4 5 11 4 13-2M30 24m-3 0a3 3 0 1 1 4 3M25 27c3 4 9 3 10-2M70 24m-3 0a3 3 0 1 1 4 3M65 27c3 4 9 3 10-2M20 30c-7 0-9 5-9 9 6 0 9-4 9-9ZM80 30c7 0 9 5 9 9-6 0-9-4-9-9Z"/></g>`],
+"spider":["#8b6f52",`<path d="M50 0V40M50 0 6 26M50 0 94 26M20 18C34 24 42 22 50 16 58 22 66 24 80 18"/><ellipse class="a" cx="50" cy="66" rx="14" ry="18"/><circle class="k" cx="50" cy="44" r="7"/><path d="M44 42 28 30 14 40M44 46 24 46 10 60M45 50 26 62 18 82M46 52 34 78 34 94M56 42 72 30 86 40M56 46 76 46 90 60M55 50 74 62 82 82M54 52 66 78 66 94M50 58 56 66 50 74 44 66Z"/>`],
+"toad":["#6f8f4a",`<path class="a" d="M28 34C16 40 12 56 18 72H82C88 56 84 40 72 34C64 28 36 28 28 34Z"/><circle class="a" cx="32" cy="28" r="10"/><circle class="a" cx="68" cy="28" r="10"/><path class="k" d="M26 28H38V31H26ZM62 28H74V31H62Z"/><path d="M24 48C38 58 62 58 76 48M18 72C10 76 8 84 6 88H30C28 80 30 74 36 70M82 72C90 76 92 84 94 88H70C72 80 70 74 64 70M36 72C42 80 58 80 64 72M47 42h1M53 42h1"/><circle cx="26" cy="60" r="2.500"/><circle cx="74" cy="60" r="2.500"/><circle cx="50" cy="66" r="2.500"/><circle cx="40" cy="64" r="1.800"/><circle cx="60" cy="64" r="1.800"/>`],
+"triple-goddess":["#b9b6d8",`<circle class="a" cx="50" cy="50" r="17"/><path class="a" d="M33 28A24 24 0 1 0 33 72A30 30 0 0 1 33 28ZM67 28A24 24 0 1 1 67 72A30 30 0 0 0 67 28Z"/><circle cx="50" cy="50" r="12"/><path d="M50 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM50 74l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>`],
+"unicorn":["#d3788a",`<path d="M52 24 80 2 62 32M60 18l5 5M67 12l4 5"/><path class="a" d="M26 94C26 68 32 50 40 34L40 18 52 25C64 31 74 48 80 58C83 66 76 72 69 69L56 62C54 72 62 82 64 94Z"/><path d="M40 28C26 30 24 40 28 44 18 48 18 58 23 62 13 66 14 78 19 82 12 86 13 92 15 94M46 28C38 36 36 48 40 54M36 56C32 66 34 76 38 84M72 60h2"/><circle class="k" cx="57" cy="41" r="2.400"/>`],
+"witch":["#d58a2a",`<path class="a" d="M34 40C22 56 26 76 16 92H40C36 80 38 70 40 64M66 40C78 56 74 76 84 92H60C64 80 62 70 60 64"/><path d="M34 40C32 58 42 70 50 70S68 58 66 40M44 60c4 3 8 3 12 0M50 48V54L48 55M44 69V78C38 82 32 86 30 92M56 69V78C62 82 68 86 70 92"/><path class="k" d="M12 38C30 28 40 28 40 28L46 12 62 3 60 14 62 28C62 28 74 30 88 38C70 44 30 44 12 38Z"/><path class="l" d="M40 27C48 31 54 31 62 27"/><path d="M39 49c2-2 5-2 7 0M54 49c2-2 5-2 7 0"/>`],
+"witchs-bottle":["#3b3340",`<path class="a" d="M28 54H72C78 74 72 90 50 90S22 74 28 54Z"/><path d="M42 20V34C28 40 22 56 24 70C26 86 38 91 50 91S74 86 76 70C78 56 72 40 58 34V20ZM40 20H60"/><path class="k" d="M43 8H57V20H43Z"/><path d="M36 60 50 82M33 58l6 4M62 58 48 78M59 56l6 4M40 80 60 68M52 60v14M42 28H58M58 30c8 2 10 8 8 14"/><circle cx="66" cy="48" r="4"/>`],
+"witchs-circle":["#5f7f9a",`<circle class="a" cx="50" cy="52" r="34"/><circle cx="50" cy="52" r="27"/><path d="M50 52C40 40 42 30 50 25 58 30 60 40 50 52C65 50 73 56 73 66 64 70 55 65 50 52C45 65 36 70 27 66 27 56 35 50 50 52Z"/><path class="p" d="M46 12H54V24H46ZM46 84H54V94H46ZM11 46H19V58H11ZM81 46H89V58H81Z"/><path class="k" d="M50 2c4 5 3 9 0 9s-4-4 0-9ZM15 36c4 5 3 9 0 9s-4-4 0-9ZM85 36c4 5 3 9 0 9s-4-4 0-9ZM50 75c3 4 2.500 8 0 8s-3-4 0-8Z"/>`],
+"witchs-hat":["#8054b0",`<path class="a" d="M28 72C34 52 38 32 44 20C50 10 62 8 74 14C66 16 62 22 64 32C66 48 70 60 74 72C60 80 42 80 28 72Z"/><path d="M28 70C10 72 4 78 6 82C22 94 78 94 94 82C96 78 90 72 74 70M30 62C42 70 60 70 72 62M44 65l12 2v8l-12-1ZM46 22c6 4 12 4 18 2M42 34c4 3 8 3 11 2"/><path d="M20 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2ZM84 40l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`]
+};
+
+const SPREADS={
+hat:{name:"女巫帽牌陣",w:23,h:150,
+ sub:"三角形象徵靈性與塵世的交融。",lore:"",
+ pos:[["頂端","目前的狀況","Current Situation",38.5,7],["中左","事情的起因","How It Came to Be",20,54],["中右","道路上的阻礙","Obstacles in Your Path",57,54],["底左","正面的影響","Positive Influences",5,107],["底中","建議","Advice",38.5,107],["底右","最終結果","Resolution",72,107]],
+ sil:'<path d="M10 101C22 72 30 38 36 14C40 0 58 -5 76 3C67 4 63 9 65 18C70 46 78 74 90 101"/><path d="M8 102C-3 108 -3 146 8 151C34 156 66 156 92 151C103 146 103 108 92 102C66 98 34 98 8 102Z"/>'},
+broom:{name:"女巫掃帚牌陣",w:19,h:157,
+ sub:"帚柄由上至下為 1–3，束紮處為 4，底部刷毛左至右為 5–6；看清挑戰、機會與時間軸流轉。",
+ lore:"掃帚典故：遠古異教以掃帚祈求豐饒；沃爾普吉斯之夜等節慶曾有鉤鐮與鐘聲擊落飛天女巫的傳說。此處用於占卜而非飛行，唯一需留心的是命運轉折。",
+ pos:[["帚柄上","代表此刻的你","Represents You at This Time",40.5,1,1],["帚柄中","你面臨的挑戰","Challenges You Face",40.5,31,1],["帚柄下","機會","Opportunities",40.5,61,1],["束紮處","過去","The Past",40.5,91,1],["刷毛左","現在","The Present",22,122],["刷毛右","未來","The Future",59,122]],
+ sil:'<path d="M47.500 -4H52.500V90H47.500ZM37 90H63L64 119H36ZM36 119H64C76 128 86 142 92 160L78 156 64 161 50 156 36 161 22 156 8 160C14 142 24 128 36 119Z"/><path d="M36.500 96H63.500M36.300 113H63.700M50 119V156"/>'}};
+const $=(s,r=document)=>r.querySelector(s),app=$("#app"),dlg=$("#dlg"),byId=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+let storageOk=true;
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){if(storageOk){storageOk=false;toast("這個瀏覽器不允許存檔，關掉頁面後紀錄會消失")}}};
+const K={now:"oracle_now_v3",log:"witchs_oracle_botanical_history_v2",note:"oracle_card_notes_v3"};
+const fresh=()=>({step:"ask",mode:"hat",question:"",notes:"",slots:Array(6).fill(""),open:Array(6).fill(false),deck:[],sel:-1,id:""});
+let S=Object.assign(fresh(),load(K.now,{})),log=load(K.log,[]),cardNotes=load(K.note,{}),view="play";
+if(!SPREADS[S.mode]||S.slots.length!==6||S.slots.some(x=>x&&!byId[x]))S=fresh();
+log=Array.isArray(log)?log.map((x,i)=>({...x,id:x.id||"old"+i+"_"+x.date})):[];
+const keep=()=>save(K.now,S);
+const short=c=>c.name_zh.split("／")[0];
+const art=id=>`<svg class="art" viewBox="-2 -2 104 104" aria-hidden="true">${ART[id][1]}</svg>`;
+const face=c=>`<span class="face" style="--c:${ART[c.id][0]}">${art(c.id)}<span class="nm"><b>${esc(short(c))}</b><em lang="en">${esc(c.name_en)}</em></span></span>`;
+const BACK=`<svg viewBox="0 0 100 150" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="150" fill="#27443a"/><g fill="none" stroke="#cda75f" stroke-width="1.300"><rect x="6" y="6" width="88" height="138" rx="3"/><circle cx="50" cy="75" r="23"/><path d="M50 52V14M50 98V136M50 40c-14 0-20-8-20-18 13 0 20 7 20 18ZM50 40c14 0 20-8 20-18-13 0-20 7-20 18ZM50 110c-14 0-20 8-20 18 13 0 20-7 20-18ZM50 110c14 0 20 8 20 18-13 0-20-7-20-18ZM27 75H12M73 75H88"/></g><path fill="#cda75f" d="M57 58a18 18 0 1 0 0 34 20 20 0 0 1 0-34Z"/></svg>`;
+const cardEl=(c,down)=>`<span class="card${down?" down":""}"><span class="in">${face(c)}<span class="back">${BACK}</span></span></span>`;
+const still=c=>`<span class="card"><span class="in">${face(c)}</span></span>`;
+const full=()=>S.slots.every(Boolean),done=()=>full()&&S.open.every(Boolean),nextEmpty=()=>S.slots.indexOf(""),nextDown=()=>S.slots.findIndex((x,i)=>x&&!S.open[i]);
+const title=i=>SPREADS[S.mode].pos[i][1];
+
+let tt;function toast(msg,label,fn){const t=$("#toast");t.innerHTML=`<span>${esc(msg)}</span>`;if(label){const b=document.createElement("button");b.textContent=label;b.onclick=()=>{t.hidden=true;fn()};t.append(b)}t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,label?8000:2800)}
+async function copy(txt){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();const ok=document.execCommand("copy");a.remove();if(!ok)return toast("複製失敗，請手動選取文字")}toast("已複製")}
+
+function board(mode,mini){const p=SPREADS[mode],n=nextEmpty();
+ return `<div class="board${mini?" mini":""}" style="aspect-ratio:100/${p.h+8}"><svg class="sil" viewBox="0 0 100 ${p.h+8}" aria-hidden="true">${p.sil}</svg>${p.pos.map((q,i)=>{
+  const st=`--w:${p.w}cqw;--x:${q[3]}cqw;--y:${q[4]}cqw`;
+  if(mini)return `<span class="slot" style="${st}"><span>${i+1}</span></span>`;
+  const c=byId[S.slots[i]];
+  return `<div class="slot${!c&&i===n?" next":""}${c&&i===S.sel?" on":""}" data-i="${i}" style="${st}"><button data-slot="${i}" aria-label="第 ${i+1} 張 ${q[1]}：${c?(S.open[i]?esc(c.name_zh):"蓋著，點一下翻開"):"空位，點一下自己選牌"}">${c?cardEl(c,!S.open[i]):`<span class="hole">${i+1}</span>`}</button><div class="lab${q[5]?" r":""}"><i>${i+1}</i> ${q[1]}</div></div>`}).join("")}</div>`}
+
+function render(){
+ document.querySelectorAll("nav button").forEach(b=>b.dataset.go===view?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+ if(view==="book")return book();if(view==="log")return logs();
+ if(S.step==="ask")return ask();desk()}
+
+function ask(){app.innerHTML=`<section id="ask"><h1><label for="q">你想問什麼？</label></h1>
+<textarea id="q" class="q" rows="2" placeholder="例如：這段忽冷忽熱的曖昧，月底會有什麼結果？">${esc(S.question)}</textarea>
+<h2>選一個牌陣</h2><div class="tiles">${Object.entries(SPREADS).map(([k,p])=>`<button class="tile" data-mode="${k}" aria-pressed="${k===S.mode}">${board(k,1)}<span><strong>${p.name}</strong><ol>${p.pos.map(q=>`<li>${q[1]}</li>`).join("")}</ol></span></button>`).join("")}</div>
+<p class="lore" id="lore"></p>
+<div class="row"><button class="btn main" data-act="start">洗牌，開始抽牌</button><button class="link" data-act="manual">我手上有實體牌，自己填入</button></div></section>`;lore()}
+function lore(){const p=SPREADS[S.mode];$("#lore").innerHTML=esc(p.sub)+(p.lore?"<br>"+esc(p.lore):"")}
+
+function desk(){const drawing=!full();
+ app.innerHTML=`<section>${S.question?`<h1 class="desk-q">${esc(S.question)}</h1>`:`<h1 class="desk-q">${SPREADS[S.mode].name}</h1>`}
+<div class="desk${drawing?" drawing":""}"><div id="bd">${board(S.mode)}</div><div class="panel" id="panel" aria-live="polite"></div></div><div id="all"></div></section>`;
+ panel();all()}
+function panel(){const el=$("#panel"),n=nextEmpty();
+ if(n>=0){
+  if(S.step==="manual"){el.innerHTML=`<h2>第 ${n+1} 張：${title(n)}</h2><p class="sub">選出你抽到的那張實體牌。也可以直接點牌陣上的空位。</p><div class="row"><button class="btn main" data-pick="${n}">選牌</button><button class="link" data-act="todraw">改用線上抽牌</button><button class="link" data-act="restart">重新開始</button></div>`;return}
+  const rows=[0,1,2].map(r=>`<div class="fan">${S.deck.slice(r*15,r*15+15).map((id,j)=>{const k=j-7;return `<button class="bk${S.slots.includes(id)?" gone":""}" data-draw="${r*15+j}" aria-label="蓋著的牌 ${r*15+j+1}" style="--r:${k*1.1}deg;--ty:${(k*k*.45).toFixed(1)}px"><span>${BACK}</span></button>`}).join("")}</div>`).join("");
+  el.innerHTML=`<h2>第 ${n+1} 張：${title(n)}</h2><p class="sub">想著你的問題，憑直覺點一張。</p><div class="fans">${rows}</div><div class="row"><button class="btn side" data-act="auto">幫我抽完</button><button class="link" data-act="manual">改用實體牌</button><button class="link" data-act="restart">重新開始</button></div>`;return}
+ const c=byId[S.slots[S.sel]],d=nextDown();
+ if(!c||!S.open[S.sel]){el.innerHTML=`<h2>牌已就位</h2><p class="sub">照順序翻開，或直接點牌陣上的任何一張。</p><div class="row"><button class="btn main" data-flip="${d}">翻開第 ${d+1} 張：${title(d)}</button><button class="link" data-act="openall">全部翻開</button><button class="link" data-act="restart">重新開始</button></div>`;return}
+ const q=SPREADS[S.mode].pos[S.sel];
+ el.innerHTML=`<article class="sheet" style="--c:${ART[c.id][0]}"><p class="pos">第 ${S.sel+1} 張，${q[0]}：${q[1]} <span class="en">${q[2]}</span></p>${detail(c)}
+<div class="row">${d>=0?`<button class="btn main" data-flip="${d}">翻開第 ${d+1} 張：${title(d)}</button><button class="link" data-act="openall">全部翻開</button>`:`<button class="btn main" data-act="toall">看六張整體解讀</button>`}<button class="link" data-copy="${c.id}">複製咒語</button><button class="link" data-pick="${S.sel}">換一張牌</button></div></article>`}
+const detail=c=>`<h2>${esc(c.name_zh)}</h2><p class="en">${esc(c.name_en)}</p><p class="mean">${esc(c.meaning)}</p><p class="spell">${esc(c.incantation)}</p><dl class="facts"><dt>礦石</dt><dd><i class="gem"></i>${esc(c.crystal)}</dd><dt>典故</dt><dd>${esc(c.lore)}</dd></dl>`;
+function all(){const el=$("#all");el.hidden=!done();if(!done())return;
+ el.innerHTML=`<h2>整體解讀</h2><div class="reads">${SPREADS[S.mode].pos.map((q,i)=>{const c=byId[S.slots[i]];return `<div class="read"><h3>${i+1}　${q[1]}</h3><strong>${esc(c.name_zh)}</strong><p>${esc(c.meaning)}</p></div>`}).join("")}</div>
+<label class="f" for="nt">我的筆記</label><textarea id="nt" class="q" rows="3" placeholder="這次占卜給你什麼感覺？">${esc(S.notes)}</textarea>
+<p class="lore">這次占卜和筆記會自動存進「占卜紀錄」。</p><div class="row" style="margin-top:18px"><button class="btn main" data-act="restart">再占卜一次</button><button class="btn side" data-act="copyall">複製全部解讀</button><button class="link" data-act="closeall">把牌全部蓋回</button></div>`}
+function record(){if(!done())return;const d=new Date(),z=n=>String(n).padStart(2,"0"),old=log.find(x=>x.id===S.id);
+ if(!S.id||!old)S.id="r"+Date.now();
+ const r={id:S.id,date:old?old.date:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}`,spreadType:S.mode,question:S.question,notes:S.notes,slots:[...S.slots]};
+ old?Object.assign(old,r):log.unshift(r);save(K.log,log)}
+
+function flip(i){S.open[i]=true;S.sel=i;keep();record();keep();
+ document.querySelectorAll("#bd .slot").forEach((s,j)=>{s.classList.toggle("on",j===i);const c=$(".card",s);if(c)c.classList.toggle("down",!S.open[j]);const b=$("button",s);if(S.open[j]&&S.slots[j])b.setAttribute("aria-label",`第 ${j+1} 張 ${title(j)}：${byId[S.slots[j]].name_zh}`)});
+ panel();all();
+ if(innerWidth<=820)setTimeout(()=>$("#panel").scrollIntoView({block:"start"}),650)}
+function put(i,id,open){S.slots[i]=id;S.open[i]=open;if(open)S.sel=i;if(full()){S.step="read";if(!done())S.sel=-1}keep();record();keep();const y=scrollY,f=full();desk();if(f&&innerWidth<=820&&!open)scrollTo(0,0);else scrollTo(0,y)}
+function shuffle(){const a=CARDS.map(c=>c.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function book(){app.innerHTML=`<div class="top"><h1>牌卡圖鑑</h1><input class="s" id="find" type="search" aria-label="搜尋牌卡" placeholder="搜尋牌名、礦石或牌義"></div><div class="grid" id="g"></div>`;grid($("#g"),"",CARDS,"data-card")}
+function grid(el,k,list,attr){k=k.trim().toLowerCase();const r=list.filter(c=>!k||[c.name_zh,c.name_en,c.crystal,c.meaning].join(" ").toLowerCase().includes(k));
+ el.innerHTML=r.length?r.map(c=>`<button ${attr}="${c.id}" aria-label="${esc(c.name_zh)} ${esc(c.name_en)}">${still(c)}</button>`).join(""):`<p class="empty" style="grid-column:1/-1">找不到符合的牌，換個關鍵字試試。</p>`}
+function openCard(id){const c=byId[id];dlg.innerHTML=`<article class="sheet" style="--c:${ART[id][0]}"><div class="dx"><div>${still(c)}</div><div>${detail(c)}
+<label class="f" for="cn" style="margin-top:22px">我對這張牌的筆記</label><textarea id="cn" class="q" rows="2" data-note="${id}">${esc(cardNotes[id])}</textarea>
+<div class="row"><button class="btn main" data-act="close">關閉</button><button class="link" data-copy="${id}">複製咒語</button></div></div></div></article>`;dlg.setAttribute("aria-label",c.name_zh);dlg.showModal();dlg.scrollTop=0}
+let pickAt=0;const pickList=()=>CARDS.filter(c=>!S.slots.includes(c.id));
+function openPick(i){pickAt=i;dlg.innerHTML=`<div class="pick"><div class="top" style="margin:0"><h2>第 ${i+1} 張：${title(i)}</h2><button class="link" data-act="close">關閉</button></div><input class="s" id="pf" type="search" aria-label="搜尋牌卡" placeholder="輸入牌名找牌" style="margin-top:12px"><div class="grid" id="pg"></div></div>`;dlg.setAttribute("aria-label","選牌");grid($("#pg"),"",pickList(),"data-choose");dlg.showModal();dlg.scrollTop=0}
+
+function logs(){app.innerHTML=`<div class="top"><h1>占卜紀錄</h1></div>${log.length?log.map(x=>`<div class="his"><button class="open" data-log="${esc(x.id)}"><strong>${esc(x.question||"沒有寫下問題")}</strong><span>${esc(x.date)}　${SPREADS[x.spreadType==="broom"?"broom":"hat"].name}</span><span>${(x.slots||[]).map(i=>byId[i]?esc(short(byId[i])):"未抽").join("、")}</span></button><button class="link" data-del="${esc(x.id)}" aria-label="刪除「${esc(x.question||x.date)}」">刪除</button></div>`).join(""):`<p class="empty">還沒有紀錄。完成一次占卜後，會自動存在這裡。</p><button class="btn main" data-go="play">開始占卜</button>`}`}
+
+const acts={
+start(){S={...S,step:"draw",deck:shuffle(),slots:Array(6).fill(""),open:Array(6).fill(false),sel:-1,id:"",notes:""};keep();render();scrollTo(0,0)},
+manual(){if(S.step==="ask")acts.start();S.step="manual";keep();render()},
+todraw(){S.step="draw";keep();render()},
+auto(){const rest=S.deck.filter(x=>!S.slots.includes(x));S.slots=S.slots.map(x=>x||rest.shift());S.step="read";S.sel=-1;if(S.open.every(Boolean))S.sel=0;keep();record();keep();render();scrollTo(0,0)},
+openall(){S.open=Array(6).fill(true);flip(S.sel>=0?S.sel:0)},
+closeall(){S.open=Array(6).fill(false);S.sel=-1;keep();render();scrollTo(0,0)},
+restart(){const old=S,keepOld=S.slots.some(Boolean)&&!done();S=Object.assign(fresh(),{mode:old.mode});keep();view="play";render();scrollTo(0,0);if(keepOld)toast("已重新開始","復原",()=>{S=old;keep();view="play";render()})},
+toall(){$("#all").scrollIntoView()},
+copyall(){copy(`${S.question?`問題：${S.question}\n`:""}${SPREADS[S.mode].name}\n\n`+SPREADS[S.mode].pos.map((q,i)=>{const c=byId[S.slots[i]];return `${i+1}. ${q[1]}：${c.name_zh}（${c.name_en}）\n${c.meaning}\n咒語：${c.incantation}`}).join("\n\n")+(S.notes?`\n\n筆記：${S.notes}`:""))},
+close(){dlg.close()}};
+document.addEventListener("click",e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go){view=d.go;render();scrollTo(0,0)}
+ else if(d.act)acts[d.act]();
+ else if(d.mode){S.mode=d.mode;keep();document.querySelectorAll(".tile").forEach(t=>t.setAttribute("aria-pressed",t===b));lore()}
+ else if(d.draw){if(nextEmpty()>=0)put(nextEmpty(),S.deck[+d.draw],false)}
+ else if(d.slot){const i=+d.slot;if(!S.slots[i])openPick(i);else if(full()||S.open[i])flip(i);else toast("先把六張抽完，再一起翻牌")}
+ else if(d.flip)flip(+d.flip);
+ else if(d.pick)openPick(+d.pick);
+ else if(d.choose){dlg.close();put(pickAt,d.choose,true)}
+ else if(d.card)openCard(d.card);
+ else if(d.copy)copy(byId[d.copy].incantation);
+ else if(d.log){const x=log.find(r=>r.id===d.log),sl=Array.from({length:6},(_,i)=>byId[x.slots?.[i]]?x.slots[i]:"");S={...fresh(),mode:x.spreadType==="broom"?"broom":"hat",question:x.question||"",notes:x.notes||"",slots:sl,open:sl.map(Boolean),deck:shuffle(),id:x.id,step:sl.every(Boolean)?"read":"manual",sel:0};keep();view="play";render();scrollTo(0,0)}
+ else if(d.del){const i=log.findIndex(r=>r.id===d.del),x=log.splice(i,1)[0];save(K.log,log);render();toast("已刪除這筆紀錄","復原",()=>{log.splice(i,0,x);save(K.log,log);render()})}
+});
+document.addEventListener("input",e=>{const t=e.target;
+ if(t.id==="q"){S.question=t.value.trim();keep()}
+ else if(t.id==="nt"){S.notes=t.value;keep();record()}
+ else if(t.id==="cn"){cardNotes[t.dataset.note]=t.value;save(K.note,cardNotes)}
+ else if(t.id==="find")grid($("#g"),t.value,CARDS,"data-card");
+ else if(t.id==="pf")grid($("#pg"),t.value,pickList(),"data-choose")});
+render();
+</script>
+</body>
+</html>
